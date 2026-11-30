@@ -22858,7 +22858,7 @@ var INTERNATIONAL_STANDARDS = {
     return [["Component", "Function", "% w/w", `${B} kg Batch`]].concat(body, [["TOTAL", "", "100%", `${B.toFixed(2)} kg`]]);
   }
   var PC_PRO_LEVELS = [["Grade", "Use for", "Strength", "Cost"], ["Heavy Duty", "Hard / stressed water, old or neglected systems", "Highest", "Highest"], ["Professional", "Most industrial systems", "Balanced", "Medium"], ["Moderate", "Soft water, light duty, sensitive metals", "Lighter", "Lowest"]];
-  var PC_PRO_TRIAL = "\u{1F9EA} In-house formula: make a 1–5 kg lab batch, check stability (24 h at ~5 °C, room temperature and ~45 °C) and performance, record the trial in Formula Approval, then approve it before selling.";
+  var PC_PRO_TRIAL = "\u{1F393} In-house formula with an expert desk review (see the review at the top): when the verdict is Ready it can be produced straight away — do the listed first-batch checks and keep a retained sample; a \"Needs a trial first\" verdict still needs a recorded trial in Formula Approval.";
   var PC_PRO_FORMULAS = [
     // ---------------------------------------------------------------- COOLING TOWERS
     { system: "tower", id: "tower-pc-allinone", icon: "\u{1F300}", provenance: "inhouse",
@@ -22867,17 +22867,17 @@ var INTERNATIONAL_STANDARDS = {
       levelTable: PC_PRO_LEVELS,
       tiers: [
         { tier: "heavyduty", description: "Hard water, high cycles (5–7), high temperature or iron in the make-up. PBTC carries the load because it tolerates hardness and free chlorine best.",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["PBTC 50%", "Scale inhibitor — high hardness, chlorine-stable", 18], ["HEDP 60%", "Scale & steel corrosion inhibitor", 6], ["AA/AMPS copolymer 40%", "Disperses calcium phosphate, iron, silt", 14], ["NaOH 50% solution", "Neutralises the phosphonates to pH 7–8", 19], ["TTA 50% (sodium salt)", "Copper / brass protection", 5]]),
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["PBTC 50%", "Scale inhibitor — high hardness, chlorine-stable", 18], ["HEDP 60%", "Scale & steel corrosion inhibitor", 6], ["AA/AMPS copolymer 40%", "Disperses calcium phosphate, iron, silt", 14], ["NaOH 50% solution", "Neutralises the phosphonates to pH 9–10", 22], ["TTA 50% (sodium salt)", "Copper / brass protection", 5]]),
           dosageLines: ["Keep 50–80 mg/L of product in the system water (continuous feed against bleed + drift — use the Cycles planner on the site).", "Start-up / after a clean: 2 × the maintenance level for the first 24 h.", "Control: phosphonate 4–8 mg/L as PO4 (total), azole by the TTA test, LSI by the site limits."] },
         { tier: "professional", description: "Most towers: medium hardness, 4–6 cycles.",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["PBTC 50%", "Scale inhibitor", 12], ["HEDP 60%", "Scale & steel corrosion inhibitor", 8], ["AA/AMPS copolymer 40%", "Dispersant", 10], ["NaOH 50% solution", "Neutralises to pH 7–8", 15], ["TTA 50% (sodium salt)", "Copper / brass protection", 4]]),
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["PBTC 50%", "Scale inhibitor", 12], ["HEDP 60%", "Scale & steel corrosion inhibitor", 8], ["AA/AMPS copolymer 40%", "Dispersant", 10], ["NaOH 50% solution", "Neutralises to pH 9–10", 18], ["TTA 50% (sodium salt)", "Copper / brass protection", 4]]),
           dosageLines: ["Keep 60–100 mg/L of product in the system water.", "Start-up: 2 × for 24 h.", "Control: phosphonate 4–7 mg/L as PO4 (total)."] },
         { tier: "moderate", description: "Soft to medium water, up to about 4 cycles, light heat load.",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["HEDP 60%", "Scale & steel corrosion inhibitor", 12], ["AA/AMPS copolymer 40%", "Dispersant", 6], ["NaOH 50% solution", "Neutralises to pH 7–8", 9], ["TTA 50% (sodium salt)", "Copper / brass protection", 3]]),
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["HEDP 60%", "Scale & steel corrosion inhibitor", 12], ["AA/AMPS copolymer 40%", "Dispersant", 6], ["NaOH 50% solution", "Neutralises to pH 9–10", 11], ["TTA 50% (sodium salt)", "Copper / brass protection", 3]]),
           dosageLines: ["Keep 80–120 mg/L of product in the system water.", "Control: phosphonate 4–6 mg/L as PO4 (total)."] }
       ].map((t) => Object.assign(t, {
-        mixingSteps: ["1. Charge the water into a clean HDPE / stainless tank with a stirrer.", "2. Add the PBTC and HEDP — stir 5 min.", "3. Add the NaOH 50% SLOWLY with stirring and cooling (strongly exothermic) — keep below 50 °C; stop at pH 7.0–8.0 (neat).", "4. Add the AA/AMPS copolymer — stir 10 min.", "5. Add the TTA last, only after the pH is above 7 (TTA precipitates in acid) — stir 15 min until clear.", "6. Check pH 7–8 and specific gravity, filter, fill labelled drums."],
-        notes: ["QC: clear pale-yellow liquid, pH (neat) 7.0–8.0; record the SG of the first approved batch as the specification.", "Feed the oxidising biocide (chlorine / bromine) at a different point and time — above ~1 mg/L free chlorine HEDP and TTA are degraded (PBTC much less).", "Never mix with hypochlorite in the drum or day tank.", PC_PRO_TRIAL] })) },
+        mixingSteps: ["1. Charge the water into a clean HDPE / stainless tank with a stirrer.", "2. Add the PBTC and HEDP — stir 5 min.", "3. Add the NaOH 50% SLOWLY with stirring and cooling (strongly exothermic) — keep below 50 °C; stop at pH 9.0–10.0 (neat) — the amount varies with your raw materials, so go by pH, not by weight.", "4. Add the AA/AMPS copolymer — stir 10 min.", "5. Add the TTA last, only after the pH is above 9 (below that tolyltriazole is mostly un-ionised and can crystallise out) — stir 15 min until clear.", "6. Check pH 9–10 and specific gravity, filter, fill labelled drums."],
+        notes: ["QC: clear pale-yellow liquid, pH (neat) 9.0–10.0; record the SG of the first approved batch as the specification.", "Feed the oxidising biocide (chlorine / bromine) at a different point and time — above ~1 mg/L free chlorine HEDP and TTA are degraded (PBTC much less).", "Never mix with hypochlorite in the drum or day tank.", PC_PRO_TRIAL] })) },
 
     // ---------------------------------------------------------------- CLOSED LOOPS
     { system: "chiller", id: "chiller-pc-nitrite-borate", icon: "❄️", provenance: "inhouse",
@@ -22886,8 +22886,8 @@ var INTERNATIONAL_STANDARDS = {
       levelTable: PC_PRO_LEVELS,
       tiers: [
         { tier: "heavyduty", description: "Old or rusty loops, mixed metals including aluminium, glycol loops.",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium nitrite", "Anodic steel inhibitor", 35], ["Borax (decahydrate)", "pH buffer 9–10", 3.5], ["NaOH 50% solution", "Raises pH, turns borax into soluble metaborate", 2.5], ["Sodium silicate (liquid, 37%)", "Aluminium / steel film", 4], ["Sodium nitrate", "Aluminium & solder protection", 3], ["TTA 50% (sodium salt)", "Copper / brass protection", 4]]),
-          dosageLines: ["Hold 800–1200 mg/L nitrite as NO2 in the loop: about 3.5–5 kg of product per m³ for the first charge.", "Top up by the nitrite test (Service Visits → dose correction: 'sodium nitrite → NO2', 35%).", "Loop pH 9.0–10.5."] },
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium nitrite", "Anodic steel inhibitor", 30], ["Borax (decahydrate)", "pH buffer 9–10", 3.5], ["NaOH 50% solution", "Raises pH, turns borax into soluble metaborate", 2.5], ["Sodium silicate (liquid, 37%)", "Aluminium / steel film", 4], ["Sodium nitrate", "Aluminium & solder protection", 3], ["TTA 50% (sodium salt)", "Copper / brass protection", 4]]),
+          dosageLines: ["Hold 800–1200 mg/L nitrite as NO2 in the loop: about 4–6 kg of product per m³ for the first charge.", "Top up by the nitrite test (Service Visits → dose correction: 'sodium nitrite → NO2', 30%).", "Loop pH 9.0–10.5."] },
         { tier: "professional", description: "Most chilled / hot-water loops (steel + copper).",
           ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium nitrite", "Anodic steel inhibitor", 30], ["Borax (decahydrate)", "pH buffer 9–10", 4], ["NaOH 50% solution", "Raises pH, turns borax into soluble metaborate", 2.5], ["Sodium silicate (liquid, 37%)", "Steel film", 3], ["TTA 50% (sodium salt)", "Copper / brass protection", 3]]),
           dosageLines: ["Hold 600–1000 mg/L nitrite as NO2: about 4 kg of product per m³ for the first charge.", "Top up by the nitrite test (30% sodium nitrite).", "Loop pH 9.0–10.5."] },
@@ -22918,14 +22918,17 @@ var INTERNATIONAL_STANDARDS = {
       nameSource: "Power Chemicals in-house range (v9.245): sodium sulfite with caustic stabiliser and optional cobalt catalyst — low and medium pressure boilers.",
       levelTable: PC_PRO_LEVELS,
       tiers: [
-        { tier: "heavyduty", description: "Concentrated: 25% sulfite — store above 10 °C (crystallises in the cold).",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium sulfite (anhydrous)", "Oxygen scavenger", 25], ["NaOH 50% solution", "Stabiliser / alkalinity", 2], ["Cobalt sulfate (catalyst)", "Speeds the reaction with oxygen in cold feedwater", 0.05]]),
-          dosageLines: ["Dose = 7.88 mg sodium sulfite per mg of dissolved oxygen + the residual carried out with the blowdown (Service Visits → boiler panel works it out).", "Keep 20–40 mg/L sulfite as SO3 in the boiler water (low pressure)."] },
-        { tier: "professional", description: "Standard 20% sulfite — stays liquid in winter.",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium sulfite (anhydrous)", "Oxygen scavenger", 20], ["NaOH 50% solution", "Stabiliser / alkalinity", 2], ["Cobalt sulfate (catalyst)", "Catalyst", 0.04]]),
-          dosageLines: ["Dose by dissolved oxygen as above; keep 20–40 mg/L SO3 in the boiler water."] }
+        { tier: "heavyduty", description: "Powder (catalysed sodium sulfite) — dissolve on site to a 10–15% solution in the day tank; no crystallising, no shelf-life loss.",
+          ingredients: pcProTable([["Sodium sulfite (anhydrous)", "Oxygen scavenger", 97.9], ["Soda ash (Na2CO3)", "Keeps the solution alkaline (slows air oxidation)", 2], ["Cobalt sulfate (catalyst)", "Speeds the reaction with oxygen in cold feedwater", 0.1]]),
+          dosageLines: ["Dissolve 10–15 kg per 100 L of softened water in a covered day tank; make up every 2–3 days.", "Dose = 7.88 mg sodium sulfite per mg of dissolved oxygen + the residual carried out with the blowdown (Service Visits → boiler panel works it out).", "Keep 20–40 mg/L sulfite as SO3 in the boiler water (low pressure)."] },
+        { tier: "professional", description: "Catalysed liquid (v9.250): sodium metabisulfite 30% ≈ 40% sodium sulfite equivalent. Acidic (pH 4–5), so the cobalt catalyst stays dissolved — the strongest scavenger liquid you can make, no winter crystallising.",
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium metabisulfite (SMBS)", "Oxygen scavenger — becomes sulfite in the alkaline boiler water", 30], ["Cobalt sulfate (catalyst)", "Catalyst — stays dissolved at pH 4–5", 0.1]]),
+          dosageLines: ["1 mg/L dissolved oxygen needs about 20 mg/L of product (5.9 mg SMBS) + the residual lost to blowdown.", "Keep 20–40 mg/L SO3 in the boiler water; on very soft, low-alkalinity feed keep the boiler alkalinity up (it is acidic)."] },
+        { tier: "moderate", description: "Plain liquid sulfite 14.5% — about the most that stays dissolved on a cold night; no catalyst (cobalt drops out of alkaline sulfite liquids). Store above 5–10 °C.",
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium sulfite (anhydrous)", "Oxygen scavenger", 14.5], ["NaOH 50% solution", "Stabiliser / alkalinity", 1.5]]),
+          dosageLines: ["Dose by dissolved oxygen as above; keep 20–40 mg/L SO3 in the boiler water. Best with a hot feed tank (> 80 °C) — uncatalysed sulfite is slow in cold water."] }
       ].map((t) => Object.assign(t, {
-        mixingSteps: ["1. Charge the water, add the NaOH solution.", "2. Add the sodium sulfite with stirring until dissolved — keep the tank covered (air oxidises sulfite).", "3. Dissolve the cobalt sulfate separately in a little water and add last.", "4. Fill full, tightly closed drums (no head-space air)."],
+        mixingSteps: t.tier === "heavyduty" ? ["1. Dry-blend the sodium sulfite and soda ash in a closed mixer.", "2. Add the cobalt sulfate pre-mixed with a little sulfite, mix 15 min.", "3. Pack in sealed, lined bags (moisture and air oxidise sulfite)."] : t.tier === "professional" ? ["1. Charge the water (ventilate — SMBS solutions smell of SO2).", "2. Dissolve the cobalt sulfate in a little water and add it.", "3. Add the sodium metabisulfite with stirring until dissolved.", "4. Fill closed drums full; keep cool and closed."] : ["1. Charge the water, add the NaOH solution.", "2. Add the sodium sulfite with stirring until dissolved — keep the tank covered (air oxidises sulfite).", "3. Fill closed drums full."],
         notes: ["Feed into the feed tank / deaerator storage, below the water level, continuously.", "Cobalt sulfate is classified as a carcinogen (CMR) — handle with gloves and mask; leave it out for food plants (the sulfite still works, just slower in cold feedwater).", "⛔ Keep away from oxidisers (chlorine, peroxide, nitrite).", "Sulfite adds dissolved solids — above about 40 bar use a volatile scavenger (DEHA / carbohydrazide) instead.", "QC: clear to slightly pink liquid, sulfite content by iodide-iodate titration (Lab Tests).", PC_PRO_TRIAL] })) },
     { system: "boiler", id: "boiler-pc-allinone", icon: "\u{1F525}", provenance: "inhouse",
       name: "PC Low-Pressure Boiler All-in-One",
@@ -22933,7 +22936,7 @@ var INTERNATIONAL_STANDARDS = {
       levelTable: PC_PRO_LEVELS,
       tiers: [
         { tier: "heavyduty", description: "Poor condensate return, some hardness slipping through the softener.",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["NaOH 50% solution", "Hydroxide alkalinity", 10], ["Trisodium phosphate (anhydrous)", "Precipitates hardness as soft sludge", 6], ["Sodium polyacrylate 45%", "Sludge conditioner / dispersant", 8], ["Sodium sulfite (anhydrous)", "Oxygen scavenger", 12]]),
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["NaOH 50% solution", "Hydroxide alkalinity", 10], ["Trisodium phosphate (anhydrous)", "Precipitates hardness as soft sludge", 6], ["Sodium polyacrylate 45%", "Sludge conditioner / dispersant", 8], ["Sodium sulfite (anhydrous)", "Oxygen scavenger", 11]]),
           dosageLines: ["Typical 150–300 mg/L of product on the feedwater; set by the boiler-water tests.", "Boiler water targets (shell boilers): phosphate 30–60 mg/L as PO4, sulfite 20–40 mg/L as SO3, P-alkalinity 200–500 mg/L as CaCO3 — keep within the site limits."] },
         { tier: "professional", description: "Most low-pressure steam boilers on softened water.",
           ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["NaOH 50% solution", "Hydroxide alkalinity", 8], ["Trisodium phosphate (anhydrous)", "Hardness precipitant", 4], ["Sodium polyacrylate 45%", "Sludge conditioner", 6], ["Sodium sulfite (anhydrous)", "Oxygen scavenger", 10]]),
@@ -22950,7 +22953,7 @@ var INTERNATIONAL_STANDARDS = {
       levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Formula", "One-off boil-out before commissioning", "—", "—"]],
       tiers: [{
         tier: "single", description: "Liquid concentrate, 10–20 kg per m³ of boiler water.",
-        ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["NaOH 50% solution", "Saponifies oil and grease", 24], ["Trisodium phosphate (anhydrous)", "Alkaline cleaner, rinses clean", 6], ["Sodium metasilicate", "Dispersion, protects steel", 8], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Wetting / emulsifying", 3]]),
+        ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["NaOH 50% solution", "Saponifies oil and grease", 24], ["Trisodium phosphate (anhydrous)", "Alkaline cleaner, rinses clean", 6], ["Sodium metasilicate", "Dispersion, protects steel", 8], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Wetting / emulsifying", 3], ["Sodium xylene sulfonate 40%", "Hydrotrope — keeps the surfactant dissolved in the caustic", 3]]),
         stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Caustic soda flakes 99%", "Free caustic + neutralises the phosphoric acid", 16.4], ["Phosphoric acid 85%", "Makes trisodium phosphate in the tank", 4.2], ["Sodium metasilicate", "Dispersion, protects steel", 8], ["Butyl glycol", "Solvent — softens oil and grease (replaces the surfactant)", 4]]),
         stockChanges: [{ from: "Trisodium phosphate", to: "Phosphoric acid + caustic (made in the tank)", perf: "same", note: "4.2 kg phosphoric 85% + 4.4 kg caustic give the same 6 kg TSP — add the acid SLOWLY into the caustic solution with cooling" }, { from: "Nonionic surfactant", to: "Butyl glycol", perf: "lower", note: "solvent instead of surfactant: dissolves grease well but emulsifies less — flush thoroughly" }],
         dosageLines: ["10–20 kg per m³ of boiler water (about 1.2–2.4 kg NaOH and 0.6–1.2 kg TSP per m³).", "Fill with softened water to the normal level, add the compound, fire to low pressure (about a quarter of working pressure) for 24–48 h with short bottom blowdowns every 4–6 h.", "Cool, drain while warm, flush with fresh water until the pH is below 9, inspect, then start the normal treatment."],
@@ -23024,7 +23027,7 @@ var INTERNATIONAL_STANDARDS = {
       ].map((t) => Object.assign(t, {
         mixingSteps: t.tier === "heavyduty" ? ["1. Dry-blend in a closed mixer: sulfamic acid, citric acid, hexamine.", "2. Spray the nonionic surfactant onto the moving powder; add the methyl orange pre-mixed with a little sulfamic acid.", "3. Mix 15 min, pack in lined bags."] :
           ["1. Charge the water (keep sulfamic acid at or below ~15 g per 100 g of water so it doesn't crystallise in winter).", "2. Add the sulfamic acid slowly with stirring (endothermic) until clear.", "3. Add the inhibitor / phosphoric acid, then the surfactant / butyl glycol.", "4. Add the indicator last, stir, fill acid-resistant drums."],
-        notes: ["Sulfamic acid breaks down above ~60 °C (forms ammonium bisulfate) — don't heat the cleaning solution above 60 °C.", "⛔ Never in a nitrite-treated loop before draining and flushing it (violent reaction, nitrogen gas) and never with hypochlorite (chlorine / chloramines).", "Not for galvanised / zinc or aluminium without a specific inhibitor; neutralise (soda ash) and passivate steel after cleaning.", "QC (liquid): pH < 1, sulfamic acid by titration with NaOH (phenolphthalein).", PC_PRO_TRIAL] })) },
+        notes: ["Sulfamic acid breaks down above ~60 °C (forms ammonium bisulfate) — don't heat the cleaning solution above 60 °C. In water it also slowly hydrolyses at room temperature: use liquid grades within about 6 months and store below 30 °C (the powder keeps).", "⛔ Never in a nitrite-treated loop before draining and flushing it (violent reaction, nitrogen gas) and never with hypochlorite (chlorine / chloramines).", "Not for galvanised / zinc or aluminium without a specific inhibitor; neutralise (soda ash) and passivate steel after cleaning.", "QC (liquid): pH < 1, sulfamic acid by titration with NaOH (phenolphthalein).", PC_PRO_TRIAL] })) },
     { system: "cleaning", id: "cleaning-pc-phosphoric-descaler", icon: "\u{1F9EA}", provenance: "inhouse",
       name: "PC Inhibited Phosphoric Descaler & Rust Remover",
       nameSource: "Power Chemicals in-house range (v9.245): phosphoric acid cleaner that removes rust and light scale and leaves a phosphate film on steel (good base for paint).",
@@ -23056,13 +23059,13 @@ var INTERNATIONAL_STANDARDS = {
       levelTable: PC_PRO_LEVELS,
       tiers: [
         { tier: "heavyduty", description: "Heavy, old and partly carbonised oil and grease.",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Butyl glycol", "Solvent — dissolves heavy oil and grease", 15], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Emulsifies the oil so it rinses away", 8], ["LABSA 96%", "Anionic surfactant — detergency", 3], ["NaOH 50% solution", "Neutralises LABSA + saponifies fats", 3], ["Sodium metasilicate", "Alkaline builder, soil dispersion", 6], ["Sodium gluconate", "Sequesters hardness, stabilises", 2]]),
-          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Butyl glycol", "Solvent — dissolves heavy oil and grease", 18], ["Sodium metasilicate", "Alkaline builder, soil dispersion", 8], ["Caustic soda flakes 99%", "Saponifies fats", 2]]),
-          stockChanges: [{ from: "Nonionic surfactant + LABSA", to: "more butyl glycol", perf: "lower", note: "without surfactant the oil dissolves but does not emulsify well — rinse with hot water / pressure washer; add a surfactant when you can" }, { from: "Sodium gluconate", to: "left out", perf: "lower", note: "in hard water use soft water for dilution" }],
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Butyl glycol", "Solvent — dissolves heavy oil and grease", 15], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Emulsifies the oil so it rinses away", 8], ["LABSA 96%", "Anionic surfactant — detergency", 3], ["NaOH 50% solution", "Neutralises LABSA + saponifies fats", 3], ["Sodium metasilicate", "Alkaline builder, soil dispersion", 5], ["Sodium gluconate", "Sequesters hardness, stabilises", 2], ["Sodium xylene sulfonate 40%", "Hydrotrope — keeps the glycol ether and surfactant from separating out of the salty alkaline water", 5]]),
+          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Butyl glycol", "Solvent — dissolves heavy oil and grease", 12], ["Sodium metasilicate", "Alkaline builder, soil dispersion", 5], ["Caustic soda flakes 99%", "Saponifies fats", 1.5]]),
+          stockChanges: [{ from: "Nonionic surfactant + LABSA + hydrotrope", to: "butyl glycol (kept at 12% with less silicate so it doesn't separate)", perf: "lower", note: "without surfactant the oil dissolves but does not emulsify well — rinse with hot water / pressure washer; add a surfactant when you can" }, { from: "Sodium gluconate", to: "left out", perf: "lower", note: "in hard water use soft water for dilution" }],
           dosageLines: ["Neat on heavy deposits (spray / brush, 5–15 min, agitate), then rinse with hot water.", "1:5 – 1:10 for general machine and floor cleaning."] },
         { tier: "professional", description: "Daily workshop and plant degreasing.",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Butyl glycol", "Solvent", 10], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Emulsifier", 6], ["LABSA 96%", "Detergency", 2], ["NaOH 50% solution", "Neutralises LABSA, alkalinity", 2], ["Sodium metasilicate", "Builder", 4], ["Sodium gluconate", "Sequestrant", 1.5]]),
-          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Butyl glycol", "Solvent", 12], ["Sodium metasilicate", "Builder", 6], ["Caustic soda flakes 99%", "Alkalinity", 1.5]]),
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Butyl glycol", "Solvent", 10], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Emulsifier", 6], ["LABSA 96%", "Detergency", 2], ["NaOH 50% solution", "Neutralises LABSA, alkalinity", 2], ["Sodium metasilicate", "Builder", 4], ["Sodium gluconate", "Sequestrant", 1.5], ["Sodium xylene sulfonate 40%", "Hydrotrope — stability", 4]]),
+          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Butyl glycol", "Solvent", 9], ["Sodium metasilicate", "Builder", 4], ["Caustic soda flakes 99%", "Alkalinity", 1]]),
           stockChanges: [{ from: "Nonionic surfactant + LABSA", to: "more butyl glycol", perf: "lower", note: "rinse well" }, { from: "Sodium gluconate", to: "left out", perf: "lower", note: "" }],
           dosageLines: ["1:5 – 1:20 depending on soil."] }
       ].map((t) => Object.assign(t, {
@@ -23074,13 +23077,13 @@ var INTERNATIONAL_STANDARDS = {
       levelTable: PC_PRO_LEVELS,
       tiers: [
         { tier: "professional", description: "Oily soil on aluminium, zinc and mixed metals.",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium metasilicate", "Mild alkali that protects aluminium", 6], ["Soda ash (Na2CO3)", "Buffered alkalinity", 4], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Emulsifier", 5], ["Butyl glycol", "Solvent", 8], ["Sodium gluconate", "Sequestrant", 1]]),
-          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium metasilicate", "Mild alkali that protects aluminium", 8], ["Butyl glycol", "Solvent", 10]]),
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium metasilicate", "Mild alkali that protects aluminium", 6], ["Soda ash (Na2CO3)", "Buffered alkalinity", 4], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Emulsifier", 5], ["Butyl glycol", "Solvent", 8], ["Sodium gluconate", "Sequestrant", 1], ["Sodium xylene sulfonate 40%", "Hydrotrope — keeps the nonionic clear in the alkaline salts", 4]]),
+          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium metasilicate", "Mild alkali that protects aluminium", 7], ["Butyl glycol", "Solvent", 7]]),
           stockChanges: [{ from: "Soda ash", to: "more metasilicate", perf: "same", note: "keep the solution silicate-rich — that is what protects the aluminium" }, { from: "Nonionic surfactant", to: "more butyl glycol", perf: "lower", note: "rinse well" }, { from: "Sodium gluconate", to: "left out", perf: "lower", note: "" }],
           dosageLines: ["1:3 – 1:10; contact up to 10 min, rinse thoroughly. Test on a hidden area first."] },
         { tier: "moderate", description: "Light oil, fingerprints, coil cleaning.",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium metasilicate", "Mild alkali, aluminium protection", 4], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Emulsifier", 4], ["Butyl glycol", "Solvent", 6], ["Sodium gluconate", "Sequestrant", 1]]),
-          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium metasilicate", "Mild alkali, aluminium protection", 5], ["Butyl glycol", "Solvent", 8]]),
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium metasilicate", "Mild alkali, aluminium protection", 4], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Emulsifier", 4], ["Butyl glycol", "Solvent", 6], ["Sodium gluconate", "Sequestrant", 1], ["Sodium xylene sulfonate 40%", "Hydrotrope", 3]]),
+          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium metasilicate", "Mild alkali, aluminium protection", 5], ["Butyl glycol", "Solvent", 6]]),
           stockChanges: [{ from: "Nonionic surfactant", to: "more butyl glycol", perf: "lower", note: "rinse well" }, { from: "Sodium gluconate", to: "left out", perf: "lower", note: "" }],
           dosageLines: ["1:5 – 1:20."] }
       ].map((t) => Object.assign(t, {
@@ -23139,11 +23142,11 @@ var INTERNATIONAL_STANDARDS = {
       name: "PC Galvanised-Tower Inhibitor (White-Rust Control)",
       nameSource: "Power Chemicals in-house range (v9.247): phosphonate + orthophosphate + polymer + azole for towers with galvanised steel, used after passivation.",
       levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Professional", "Galvanised towers (new or re-passivated)", "—", "—"]],
-      tiers: [{ tier: "professional", description: "Neutralised to pH 7 — keeps a phosphate film on zinc while controlling scale.",
-        ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["PBTC 50%", "Scale inhibitor (zinc-friendly)", 10], ["Phosphoric acid 85%", "Orthophosphate source — zinc phosphate film", 4], ["AA/AMPS copolymer 40%", "Disperses calcium phosphate", 10], ["NaOH 50% solution", "Neutralises to pH 7.0–7.5", 12], ["TTA 50% (sodium salt)", "Copper protection", 3]]),
+      tiers: [{ tier: "professional", description: "Neutralised to pH 9 — keeps a phosphate film on zinc while controlling scale.",
+        ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["PBTC 50%", "Scale inhibitor (zinc-friendly)", 10], ["Phosphoric acid 85%", "Orthophosphate source — zinc phosphate film", 4], ["AA/AMPS copolymer 40%", "Disperses calcium phosphate", 10], ["NaOH 50% solution", "Neutralises to pH 9.0–9.5", 14], ["TTA 50% (sodium salt)", "Copper protection", 3]]),
         dosageLines: ["Keep 80–120 mg/L of product in the system (orthophosphate 2–4 mg/L as PO4).", "During the first 6–12 weeks of a new galvanised tower: system pH 7.0–8.3, M-alkalinity below 300 mg/L — passivate first (Zinc Passivation Treatment)."],
-        mixingSteps: ["1. Charge the water, add the PBTC and phosphoric acid.", "2. Neutralise with NaOH 50% SLOWLY with cooling to pH 7.0–7.5.", "3. Add the copolymer, then the TTA (only above pH 7)."],
-        notes: ["White rust forms when pH > 8.3 and alkalinity is high on fresh zinc — control pH first, chemicals second.", "⛔ No acid cleaners on galvanising (use the zinc-safe remover).", "QC: pH (neat) 7.0–7.5.", PC_PRO_TRIAL] }] },
+        mixingSteps: ["1. Charge the water, add the PBTC and phosphoric acid.", "2. Neutralise with NaOH 50% SLOWLY with cooling to pH 9.0–9.5 (go by pH, not weight).", "3. Add the copolymer, then the TTA (only above pH 9 so it stays dissolved)."],
+        notes: ["White rust forms when pH > 8.3 and alkalinity is high on fresh zinc — control pH first, chemicals second.", "⛔ No acid cleaners on galvanising (use the zinc-safe remover).", "QC: pH (neat) 9.0–9.5 — the product pH, not the tower pH; at dosing levels it does not raise the tower pH.", PC_PRO_TRIAL] }] },
 
     // ---------------------------------------------------------------- CLOSED LOOPS
     { system: "chiller", id: "chiller-pc-precommission", icon: "❄️", provenance: "inhouse",
@@ -23163,10 +23166,10 @@ var INTERNATIONAL_STANDARDS = {
       levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Professional", "HVAC / industrial loops (MEG)", "—", "—"], ["Moderate", "Food plants / low toxicity (MPG)", "—", "—"]],
       tiers: [
         { tier: "professional", description: "Ethylene glycol (MEG) based.",
-          ingredients: pcProTable([["Ethylene glycol (MEG)", "Freeze protection", "bal"], ["Sodium benzoate", "Steel corrosion inhibitor", 3], ["Borax (decahydrate)", "Buffer / reserve alkalinity", 2], ["TTA 50% (sodium salt)", "Copper / brass protection", 1], ["Water (soft / DI)", "Dissolves the salts", 1]]),
+          ingredients: pcProTable([["Ethylene glycol (MEG)", "Freeze protection", "bal"], ["Sodium benzoate", "Steel corrosion inhibitor", 2.5], ["Borax (decahydrate)", "Buffer / reserve alkalinity", 2], ["TTA 50% (sodium salt)", "Copper / brass protection", 1], ["Water (soft / DI)", "Dissolves the salts (benzoate is poorly soluble in neat glycol)", 4]]),
           dosageLines: ["Mix with water: 25% → about −11 °C, 30% → −14 °C, 40% → −22 °C (by weight; check with the Glycol tool in Service Visits).", "Never below 20–25% glycol (feeds bacteria instead of protecting)."] },
         { tier: "moderate", description: "Propylene glycol (MPG) based — low toxicity.",
-          ingredients: pcProTable([["Propylene glycol (MPG)", "Freeze protection, low toxicity", "bal"], ["Sodium benzoate", "Steel corrosion inhibitor", 3], ["Borax (decahydrate)", "Buffer", 2], ["TTA 50% (sodium salt)", "Copper protection", 1], ["Water (soft / DI)", "Dissolves the salts", 1]]),
+          ingredients: pcProTable([["Propylene glycol (MPG)", "Freeze protection, low toxicity", "bal"], ["Sodium benzoate", "Steel corrosion inhibitor", 2.5], ["Borax (decahydrate)", "Buffer", 2], ["TTA 50% (sodium salt)", "Copper protection", 1], ["Water (soft / DI)", "Dissolves the salts", 4]]),
           dosageLines: ["MPG needs about 15% more than MEG for the same freeze point: 30% → about −13 °C, 40% → −21 °C."] }
       ].map((t) => Object.assign(t, {
         mixingSteps: ["1. Dissolve the sodium benzoate and borax in the small amount of warm water.", "2. Add this to the glycol with stirring, then the TTA.", "3. Stir 20 min until clear, fill."],
@@ -23264,20 +23267,250 @@ var INTERNATIONAL_STANDARDS = {
       levelTable: PC_PRO_LEVELS,
       tiers: [
         { tier: "professional", description: "Workshop and plant floors, machines.",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["NaOH 50% solution", "Saponifies oil", 6], ["Sodium metasilicate", "Builder", 6], ["Sodium gluconate", "Sequestrant", 3], ["EO/PO block copolymer (low-foam nonionic)", "Wetting without foam", 4]]),
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["NaOH 50% solution", "Saponifies oil", 6], ["Sodium metasilicate", "Builder", 6], ["Sodium gluconate", "Sequestrant", 3], ["EO/PO block copolymer (low-foam nonionic)", "Wetting without foam", 4], ["Sodium xylene sulfonate 40%", "Hydrotrope — keeps the low-foam nonionic clear in strong alkali", 4]]),
           stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Caustic soda flakes 99%", "Saponifies oil", 3], ["Sodium metasilicate", "Builder", 8], ["Butyl glycol", "Solvent, no foam", 4]]),
           stockChanges: [{ from: "Low-foam surfactant", to: "Butyl glycol", perf: "lower", note: "no foam (good for scrubber-driers), less emulsifying" }, { from: "Sodium gluconate", to: "left out", perf: "lower", note: "" }],
           dosageLines: ["Scrubber-drier: 1–3% (10–30 mL per litre).", "Pressure washer: 2–5%."] },
         { tier: "moderate", description: "Light daily cleaning.",
-          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["NaOH 50% solution", "Alkalinity", 3], ["Sodium metasilicate", "Builder", 4], ["Sodium gluconate", "Sequestrant", 2], ["EO/PO block copolymer (low-foam nonionic)", "Wetting", 3]]),
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["NaOH 50% solution", "Alkalinity", 3], ["Sodium metasilicate", "Builder", 4], ["Sodium gluconate", "Sequestrant", 2], ["EO/PO block copolymer (low-foam nonionic)", "Wetting", 3], ["Sodium xylene sulfonate 40%", "Hydrotrope", 3]]),
           stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Caustic soda flakes 99%", "Alkalinity", 1.5], ["Sodium metasilicate", "Builder", 6], ["Butyl glycol", "Solvent", 3]]),
           stockChanges: [{ from: "Low-foam surfactant", to: "Butyl glycol", perf: "lower", note: "" }, { from: "Sodium gluconate", to: "left out", perf: "lower", note: "" }],
           dosageLines: ["0.5–2%."] }
       ].map((t) => Object.assign(t, {
         mixingSteps: ["1. Charge the water.", "2. Dissolve the caustic (exothermic) and the metasilicate.", "3. Add the gluconate and the surfactant / butyl glycol.", "4. Stir, fill."],
         notes: ["⛔ Not for aluminium, zinc or painted floors (high pH).", "QC: pH (1%) 12–13, low foam in a shake test.", PC_PRO_TRIAL] })) }
+    ,
+    // v9.249: air-cooled condenser coil cleaner (spray on, low-pressure rinse)
+    { system: "chiller", id: "chiller-pc-coil-cleaner", icon: "\u{1F32C}️", provenance: "inhouse",
+      name: "PC Condenser Coil Cleaner (Foaming, Aluminium-Safe)",
+      nameSource: "Power Chemicals in-house range (v9.249): spray-on foaming cleaner for air-cooled condenser and AC coils — loosens dust, mud and oily dirt from the fins so it rinses off with a normal hose, no pressure washer (fins don't bend).",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Formula", "Air-cooled chiller / AC condenser coils (aluminium fins, copper tubes)", "Dilute 1:3 – 1:8", "Low"]],
+      tiers: [{
+        tier: "single", description: "Concentrate. Caustic-free: the metasilicate protects the aluminium fins; the foam clings to the coil and carries the dirt out on rinsing.",
+        ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium metasilicate", "Mild alkalinity + aluminium protection", 6], ["Sodium tripolyphosphate", "Disperses clay / mud so it doesn't settle back", 3], ["Tetrasodium EDTA 40%", "Hard-water sequestrant", 2.5], ["SLES 70%", "Foam — clings to the fins", 4], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Wets and penetrates between the fins", 3], ["Sodium xylene sulfonate 40%", "Hydrotrope — keeps the surfactants clear in the salts", 3], ["Butyl glycol", "Loosens the oily film that holds the dust", 5]]),
+        stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium metasilicate", "Mild alkalinity + aluminium protection", 6], ["Caustic soda flakes 99%", "Fully neutralised by the phosphoric acid (no free caustic)", 2.2], ["Phosphoric acid 85%", "Makes ~3% trisodium phosphate in the tank (dirt dispersant)", 2.1], ["Butyl glycol", "Wetting + loosens oily dirt", 5]]),
+        stockChanges: [{ from: "Sodium tripolyphosphate", to: "Trisodium phosphate made in the tank (phosphoric acid + caustic)", perf: "same", note: "2.1 kg phosphoric 85% + 2.2 kg caustic give about 3 kg TSP — add the acid SLOWLY into the caustic solution; no free caustic is left to attack the aluminium" },
+          { from: "SLES + nonionic + SXS", to: "Butyl glycol only", perf: "lower", note: "no foam and weaker wetting — it runs off the coil faster: give it longer, spray again before it dries. Buying even 3% SLES or nonionic makes a big difference" },
+          { from: "EDTA", to: "left out", perf: "lower", note: "the phosphate sequesters some hardness; rinse with soft water if the local water is very hard" }],
+        mixingSteps: ["1. Charge the water (warm, about 40 °C helps).", "2. Standard: dissolve the EDTA, then the tripolyphosphate fully, then the metasilicate.", "3. My-stock: dissolve the caustic (exothermic), add the phosphoric acid SLOWLY into it with stirring and cooling — never the other way round — then the metasilicate.", "4. Add the SLES, then the nonionic and the SXS (standard), stir gently to avoid foam.", "5. Add the butyl glycol last; stir 10 min and fill."],
+        dosageLines: ["Heavy dirt / mud: 1 part + 3 parts water.", "Normal service: 1 + 5.", "Routine (monthly / quarterly) cleaning: 1 + 8.", "Switch the unit off and isolate it; protect the fan motor and electrics; work on a cool coil (not in direct sun).", "Wet the coil with a garden hose, spray the solution with a low-pressure pump sprayer (both faces if you can).", "Leave 5–10 min — don't let it dry (spray again); rinse with a normal hose against the airflow (from the inside out).", "Straighten bent fins with a fin comb."],
+        notes: ["✅ Caustic-free and fluoride-free — safe on aluminium fins and copper tubes; also on epoxy-coated (blue / gold) fins.", "⛔ Never use acid coil cleaners containing fluoride (HF / bifluoride) — very dangerous to people and they eat the aluminium.", "QC: concentrate pH 12–12.8; pH of the 1 + 5 use-solution about 11–11.5; clear after 24 h at about 5 °C and about 45 °C.", "Aluminium test on the first batch: a scrap fin in the 1 + 3 solution for 15 min — no darkening or etching.", PC_PRO_TRIAL]
+      }] }
   ];
   MANUFACTURING_FORMULAS.push(...PC_PRO_FORMULAS_2);
+
+  /* ==========================================================================
+     POWER CHEMICALS PROFESSIONAL RANGE — PART 3 (v9.250)
+     Completing the range after the expert review: the products a towers /
+     chillers / boilers / RO / cleaning business sells that were still missing.
+     ========================================================================== */
+  var PC_PRO_FORMULAS_3 = [
+    // ---------------------------------------------------------------- BOILERS
+    { system: "boiler", id: "boiler-pc-deha", icon: "\u{1F525}", provenance: "inhouse",
+      name: "PC DEHA Volatile Oxygen Scavenger & Passivator",
+      nameSource: "Power Chemicals in-house range (v9.250): DEHA scavenges oxygen without adding dissolved solids, travels with the steam and protects the condensate lines — for medium-pressure boilers or where sulfite TDS is a problem.",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Professional", "Boiler + feedwater oxygen control (no TDS)", "≈ 21% DEHA", "High"], ["Moderate", "Scavenger + condensate amine in one drum", "≈ 13% DEHA + amines", "Medium"]],
+      tiers: [
+        { tier: "professional", description: "DEHA only — feed to the deaerator / feed tank outlet.",
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["DEHA 85% (diethylhydroxylamine)", "Volatile oxygen scavenger + magnetite passivation", 25]]),
+          dosageLines: ["About 3 mg/L DEHA per mg/L dissolved oxygen (≈ 14 mg/L of product), continuous.", "Target 0.05–0.10 mg/L DEHA residual in the condensate / feedwater (DEHA test kit)."] },
+        { tier: "moderate", description: "DEHA + neutralising amines — scavenger and condensate pH in one product for small plants.",
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["DEHA 85% (diethylhydroxylamine)", "Volatile oxygen scavenger", 15], ["Cyclohexylamine", "Neutralising amine — long-distance condensate", 5], ["Morpholine", "Neutralising amine — short-distance / water phase", 5]]),
+          dosageLines: ["Dose to condensate pH 8.5–9.2, and check DEHA 0.05–0.10 mg/L in the condensate.", "Feed after the deaerator / into the feed tank, continuous."] }
+      ].map((t) => Object.assign(t, {
+        mixingSteps: ["1. Charge the water.", "2. Add the DEHA (and the amines) slowly with gentle stirring — fume extraction, no flames (neat DEHA and amines are flammable).", "3. Stir 10 min, fill closed HDPE drums."],
+        notes: ["Adds no dissolved solids — the scavenger to use above about 30–40 bar or where sulfite pushes the TDS up.", "Slower than catalysed sulfite in cold water — best with a deaerator or a hot feed tank (> 80 °C).", "⛔ Keep away from oxidisers (chlorine, peroxide) and from nitrite products.", "Not for culinary / food-contact steam without checking local limits.", "QC: clear, colourless to pale yellow; DEHA content by the supplier's method or by the DEHA test kit on a 1:10 000 dilution.", PC_PRO_TRIAL] })) },
+    { system: "boiler", id: "boiler-pc-antifoam", icon: "\u{1F525}", provenance: "inhouse",
+      name: "PC Boiler Antifoam (Polyglycol)",
+      nameSource: "Power Chemicals in-house range (v9.250): polyglycol antifoam for steam boilers — stops foaming and carry-over from high TDS, alkalinity or oil / organics in the feed.",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Formula", "Foaming / priming boilers", "30% polyglycol", "Medium"]],
+      tiers: [{
+        tier: "single", description: "Low-cloud-point EO/PO polyglycol in propylene glycol — dissolves in the cold feed, comes out of solution at boiler temperature where it breaks the foam.",
+        ingredients: pcProTable([["Propylene glycol (MPG)", "Carrier — keeps it clear and pourable in winter", "bal"], ["EO/PO block copolymer antifoam (low cloud point, L61 / L81 type)", "Antifoam — insoluble at boiler temperature", 30]]),
+        dosageLines: ["1–5 mg/L of product on the feedwater, continuous with the other boiler chemicals (separate dosing line or the same feed tank).", "First check the cause: TDS / alkalinity above the limits (blow down more), oil in the condensate, or overdosed polymer."],
+        mixingSteps: ["1. Charge the propylene glycol.", "2. Add the EO/PO polyglycol with stirring until clear (warm to 30–40 °C if viscous).", "3. Fill closed drums."],
+        notes: ["Silicone antifoams are not used in steam boilers — they deposit on hot surfaces; use this polyglycol type.", "QC: clear liquid at 5 °C after 24 h. Foam test: boil a sample of the boiler water with 5 mg/L product against a blank — the foam must collapse.", PC_PRO_TRIAL]
+      }] },
+    // ---------------------------------------------------------------- COOLING TOWERS / CLOSED LOOPS
+    { system: "tower", id: "tower-pc-copper-inhibitor", icon: "\u{1F6E1}️", provenance: "inhouse",
+      name: "PC Copper / Yellow-Metal Inhibitor (TTA 20%)",
+      nameSource: "Power Chemicals in-house range (v9.250): stand-alone tolyltriazole booster for copper, brass and cupro-nickel — towers after chlorination, chillers and closed loops with copper.",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Formula", "Copper / brass heat exchangers, condensers, tube bundles", "20% TTA", "Medium"]],
+      tiers: [{
+        tier: "single", description: "20% tolyltriazole as the sodium salt — kept alkaline (pH 11–12) so it stays dissolved all year.",
+        ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["TTA 50% (sodium salt solution)", "Copper film former (20% TTA in the product)", 40], ["NaOH 50% solution", "Keeps pH 11–12 so the TTA stays in solution", 0.5]]),
+        dosageLines: ["Towers: 2–4 mg/L TTA in the circulating water (10–20 mg/L of product), continuous; extra slug of 5 mg/L TTA after each chlorine shock.", "Closed loops: 10–20 mg/L TTA at first fill (50–100 mg/L of product), then top up to keep it.", "Copper in the circulating water should stay below 0.1 mg/L."],
+        mixingSteps: ["1. Charge the water and the NaOH solution.", "2. Add the TTA sodium-salt solution with stirring.", "3. Stir 10 min, check pH 11–12, fill."],
+        notes: ["Add it on its own line or into alkaline products only — in acid products tolyltriazole crystallises out.", "Chlorine slowly destroys azoles: feed it after (not with) the chlorine shock.", "QC: clear yellow-amber liquid, pH 11–12.", PC_PRO_TRIAL]
+      }] },
+    { system: "tower", id: "tower-pc-bromide-activator", icon: "\u{1F9A0}", provenance: "inhouse",
+      name: "PC Sodium Bromide Activator (Chlorine → Bromine)",
+      nameSource: "Power Chemicals in-house range (v9.250): turns hypochlorite into hypobromous acid, which keeps killing at the tower pH 8–9 where chlorine is weak, and is less aggressive to wood and metals.",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Formula", "Towers running at pH above 8, ammonia-contaminated water", "40% NaBr", "Medium"]],
+      tiers: [{
+        tier: "single", description: "40% sodium bromide solution — fed together with the hypochlorite.",
+        ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium bromide (NaBr, powder)", "Bromide — activated by the chlorine in the system", 40]]),
+        dosageLines: ["Stoichiometric: 1.45 kg NaBr per kg of chlorine — about 0.45 kg of this product per kg of hypochlorite 12.5%. In practice 0.3–0.5 kg per kg hypochlorite.", "Feed both into the tower basin / pump suction at the same point (or mix in-line just before injection), shock or continuous.", "Target 0.2–0.5 mg/L free halogen (as Cl2) — measure with the DPD free-chlorine test."],
+        mixingSteps: ["1. Charge the water.", "2. Dissolve the sodium bromide with stirring (it cools the water).", "3. Fill closed drums."],
+        notes: ["⛔ Never store it mixed with the hypochlorite in one drum — they react in the drum and the bromine is lost.", "Bromine is stronger than chlorine at pH > 8 and in water with ammonia; discharge limits on bromate / AOX may apply.", "QC: clear colourless liquid, SG about 1.41.", PC_PRO_TRIAL]
+      }] },
+    { system: "tower", id: "tower-pc-dbnpa", icon: "\u{1F9A0}", provenance: "inhouse",
+      name: "PC DBNPA 20% Fast-Kill Biocide (Towers, Closed Loops, RO)",
+      nameSource: "Power Chemicals in-house range (v9.250): fast-acting non-oxidising biocide that breaks down within hours to harmless products — the biocide most membrane makers allow for RO online cleaning, also for towers and closed loops.",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Formula", "Fast kill — towers, closed loops, RO membranes (no chlorine)", "20% DBNPA", "High"]],
+      tiers: [{
+        tier: "single", description: "20% DBNPA dissolved in polyethylene glycol — DBNPA hardly dissolves in water and breaks down in it, so the glycol is the real carrier.",
+        ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["DBNPA 98% (powder)", "Active biocide (20% in the product)", 20.4], ["Polyethylene glycol (PEG-200)", "Solvent — dissolves and stabilises the DBNPA", 55]]),
+        dosageLines: ["Towers: shock 50–100 mg/L of product (10–20 mg/L DBNPA) once or twice a week; works in minutes, gone in hours (faster at pH > 8.5).", "Closed loops: 100–200 mg/L of product every 2–4 weeks.", "RO (online): 10–30 mg/L of product for 30–60 min every 3–5 days, permeate to drain while dosing — confirm with the membrane maker; never together with chlorine or the SMBS dechlorinator."],
+        mixingSteps: ["1. Charge the PEG-200.", "2. Add the DBNPA powder slowly with stirring until fully dissolved (full face shield, gloves, dust mask — the powder is very harmful to the eyes).", "3. Add the water last, stir 10 min.", "4. Fill opaque HDPE drums; store cool and out of the sun."],
+        notes: ["⛔ Destroyed by reducing agents (SMBS / sulfite / DEHA) and by high pH — dose separately.", "Product should be acidic (pH 2–4); DBNPA loses strength above pH 6 in the drum.", "QC: clear colourless to pale yellow; active content by the supplier's assay on the first batch and after 3 months.", PC_PRO_TRIAL]
+      }] },
+    { system: "tower", id: "tower-pc-algaecide", icon: "\u{1F33F}", provenance: "inhouse",
+      name: "PC Quat Algaecide (BAC 10%)",
+      nameSource: "Power Chemicals in-house range (v9.250): benzalkonium chloride algaecide for tower decks, basins and fill — algae and slime between biocide shocks.",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Formula", "Algae on decks, distribution basins and fill", "10% quat", "Low"]],
+      tiers: [{
+        tier: "single", description: "10% benzalkonium chloride — dilute and ready to dose.",
+        ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["BAC 50% (benzalkonium chloride)", "Algaecide / biocide (10% in the product)", 20]]),
+        dosageLines: ["Shock: 50–100 mg/L of product on system volume (5–10 mg/L quat) once a week, alternating with the oxidising biocide.", "Spray neat 1 + 10 on algae on decks and basins with the fans off; rinse after 30 min."],
+        mixingSteps: ["1. Charge the water.", "2. Add the BAC 50% slowly with gentle stirring (avoid foam).", "3. Fill."],
+        notes: ["⛔ Never with anionic products (LABSA / SLES cleaners) — they precipitate the quat.", "Quats foam: keep the PC Silicone Antifoam at hand; high hardness and oil reduce the kill.", "QC: clear liquid; quat content by two-phase titration if needed.", PC_PRO_TRIAL]
+      }] },
+    { system: "tower", id: "tower-pc-silicone-antifoam", icon: "\u{1FAE7}", provenance: "inhouse",
+      name: "PC Silicone Antifoam 10% (Towers, CIP & Cleaning Circuits)",
+      nameSource: "Power Chemicals in-house range (v9.250): ready-to-use silicone antifoam for cooling towers, chemical cleaning circulations and CIP — not for steam boilers.",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Formula", "Foam in towers, cleaning tanks and circulations", "10% silicone", "Low"]],
+      tiers: [{
+        tier: "single", description: "Silicone emulsion 30% diluted to 10% active, thickened so it doesn't cream, and preserved.",
+        ingredients: pcProTable([["Water (soft / DI)", "Carrier — cold water only", "bal"], ["Silicone antifoam emulsion 30%", "Antifoam (10% in the product)", 33.3], ["Xanthan gum", "Thickener — stops the emulsion creaming", 0.15], ["CMIT/MIT 14% concentrate (preservative)", "In-can preservative", 0.1]]),
+        dosageLines: ["Towers: 5–20 mg/L of product when foaming, or 1–2 L by hand into the basin.", "Cleaning / CIP circulations: 50–200 mg/L of product as needed."],
+        mixingSteps: ["1. Charge the cold water; sprinkle in the xanthan slowly with fast stirring until it hydrates (no lumps).", "2. Reduce the stirrer speed and add the silicone emulsion slowly (high shear and heat break the emulsion).", "3. Add the preservative, stir gently 10 min, fill."],
+        notes: ["⛔ Not for steam boilers (silicone deposits on hot surfaces) — use the PC Boiler Antifoam there.", "Overdosing leaves oily spots and can foul filters / RO membranes — never upstream of membranes.", "QC: uniform white liquid; no cream layer after 2 weeks.", PC_PRO_TRIAL]
+      }] },
+    // ---------------------------------------------------------------- CLEANERS & DESCALERS
+    { system: "cleaning", id: "cleaning-pc-hcl-descaler", icon: "\u{1F9EA}", provenance: "inhouse",
+      name: "PC Inhibited Hydrochloric Descaler (Heavy Scale)",
+      nameSource: "Power Chemicals in-house range (v9.250): the fastest descaler for thick carbonate scale on carbon-steel and copper equipment — towers, condensers, heat exchangers and boilers.",
+      levelTable: PC_PRO_LEVELS,
+      tiers: [
+        { tier: "heavyduty", description: "≈ 16.5% HCl — thick, hard scale.",
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Hydrochloric acid 33%", "Dissolves carbonate and iron scale", 50], ["Hexamine (urotropine)", "Acid corrosion inhibitor for steel", 2], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Wetting — gets the acid into the scale", 0.5]]),
+          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Phosphoric acid 85%", "Scale + rust, phosphate film", 25], ["Sulfamic acid 99%", "Carbonate scale (replaces HCl)", 9], ["Butyl glycol", "Wetting", 3]]),
+          dosageLines: ["Use 1 + 1 to 1 + 3 with water in circulation; keep below 50 °C."] },
+        { tier: "professional", description: "≈ 11.5% HCl — normal service descaling.",
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Hydrochloric acid 33%", "Dissolves carbonate scale", 35], ["Hexamine (urotropine)", "Acid corrosion inhibitor", 1.5], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Wetting", 0.5]]),
+          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Phosphoric acid 85%", "Scale + rust", 20], ["Sulfamic acid 99%", "Carbonate scale", 8], ["Butyl glycol", "Wetting", 2]]),
+          dosageLines: ["Use 1 + 2 to 1 + 4 in circulation."] },
+        { tier: "moderate", description: "≈ 6.6% HCl — light scale, maintenance cleaning.",
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Hydrochloric acid 33%", "Light scale", 20], ["Hexamine (urotropine)", "Acid corrosion inhibitor", 1], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Wetting", 0.3]]),
+          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Phosphoric acid 85%", "Light scale + rust", 12], ["Sulfamic acid 99%", "Carbonate scale", 6], ["Butyl glycol", "Wetting", 2]]),
+          dosageLines: ["Use neat or 1 + 1."] }
+      ].map((t) => Object.assign(t, {
+        stockChanges: [{ from: "Hydrochloric acid 33%", to: "Phosphoric + sulfamic acid", perf: "lower", note: "slower than HCl but no fumes and much gentler on steel and copper; keep below 60 °C. For thick scale use about 1.5× the dose or dissolve sulfamic powder straight into the circulating water (5–10%)" }, { from: "Hexamine inhibitor", to: "left out (not in your stock)", perf: "lower", note: "phosphoric / sulfamic attack steel much less than HCl, but still keep below 50 °C, under 6 h, and watch the iron in the solution" }, { from: "Nonionic surfactant", to: "Butyl glycol", perf: "same", note: "" }],
+        mixingSteps: ["1. Charge the water first (never water into acid).", "2. Dissolve the hexamine (standard) in the water.", "3. Add the acid slowly with stirring — fume extraction, acid-resistant PPE.", "4. Add the wetting agent, stir 5 min, fill acid-proof HDPE drums."],
+        notes: ["Circulate, check the acid strength every 30–60 min (titration or pH), stop when it stays constant and the iron levels off; drain, rinse, then neutralise with the PC Post-Acid Neutraliser.", "⛔ Not for stainless steel (chloride pitting), galvanised steel or aluminium — use the PC Sulfamic Descaler there.", "⛔ Never with hypochlorite or nitrite — toxic gases.", "Hexamine slowly breaks down in acid — use the product within about 3 months.", "QC: acid content by NaOH titration; SG.", PC_PRO_TRIAL] })) }
+  ];
+  MANUFACTURING_FORMULAS.push(...PC_PRO_FORMULAS_3);
+
+  /* ==========================================================================
+     POWER CHEMICALS PROFESSIONAL RANGE — PART 4 (v9.251)
+     Injection moulds (cooling channels and faces) and heat exchangers.
+     ========================================================================== */
+  var PC_MOULD_STEPS = "Mould cleaning sequence: 1) flush with water → 2) descale with the Mould Channel Descaler until the colour stays red → 3) flush → 4) 1–2% PC Post-Acid Neutraliser 10 min → 5) fill with the Mould Channel Rust Preventive, drain and blow dry with air.";
+  var PC_HX_STEPS = "Heat-exchanger cleaning sequence: 1) isolate and drain → 2) PC HX Alkaline Pre-Cleaner if there is oil, biofilm or mud → 3) flush → 4) PC Plate Heat Exchanger Descaler → 5) flush → 6) 1–2% PC Post-Acid Neutraliser → 7) flush and return to service (or start the normal inhibitor).";
+  var PC_PRO_FORMULAS_4 = [
+    // ---------------------------------------------------------------- INJECTION MOULDS
+    { system: "cleaning", id: "cleaning-pc-mould-descaler", icon: "\u{1F9EA}", provenance: "inhouse",
+      name: "PC Mould Cooling-Channel Descaler (Colour Indicator)",
+      nameSource: "Power Chemicals in-house range (v9.251): removes scale and rust from the cooling channels of injection / die-casting moulds with a mould descaling unit — safe on tool steel and copper-beryllium inserts; the colour shows when the acid is spent.",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Heavy Duty", "Blocked / heavily scaled channels, rust", "≈ 26% acids", "Medium"], ["Professional", "Routine mould maintenance", "≈ 18% acids", "Low"]],
+      tiers: [
+        { tier: "heavyduty", description: "Heavy scale and rust; neat or 1 + 1 in the descaling unit.",
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Phosphoric acid 85%", "Rust + scale, leaves a phosphate film on the steel", 22], ["Sulfamic acid 99%", "Fast on carbonate scale, no chloride", 8], ["Hexamine (urotropine)", "Inhibitor — protects the tool steel and limits hydrogen pick-up", 1.5], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Wetting — reaches the narrow channels", 0.5], ["Methyl orange (colour indicator)", "Red = active, orange / yellow = spent", 0.01]]),
+          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Phosphoric acid 85%", "Rust + scale, phosphate film", 22], ["Sulfamic acid 99%", "Carbonate scale", 8], ["Butyl glycol", "Wetting", 2]]),
+          dosageLines: ["Neat or 1 + 1 with water in the mould descaling unit; 40–50 °C; 20–60 min, reversing the flow every 10 min.", "Replace the solution when it turns orange / yellow and stays that way."] },
+        { tier: "professional", description: "Routine cleaning between production runs.",
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Phosphoric acid 85%", "Rust + scale", 15], ["Sulfamic acid 99%", "Carbonate scale", 6], ["Hexamine (urotropine)", "Inhibitor", 1], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Wetting", 0.5], ["Methyl orange (colour indicator)", "End-point indicator", 0.01]]),
+          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Phosphoric acid 85%", "Rust + scale", 15], ["Sulfamic acid 99%", "Carbonate scale", 6], ["Butyl glycol", "Wetting", 2]]),
+          dosageLines: ["Neat in the descaling unit, 40–50 °C, 15–30 min, reversing the flow."] }
+      ].map((t) => Object.assign(t, {
+        stockChanges: [{ from: "Hexamine inhibitor", to: "left out (not in your stock)", perf: "lower", note: "keep to 40 °C and the shortest time that works, then neutralise and protect straight away" }, { from: "Methyl orange indicator", to: "left out", perf: "lower", note: "no colour end point — check the pH of the returning solution (spent above pH 2.5)" }, { from: "Nonionic surfactant", to: "Butyl glycol", perf: "same", note: "" }],
+        mixingSteps: ["1. Charge the water.", "2. Dissolve the hexamine and the methyl orange.", "3. Add the phosphoric acid, then the sulfamic acid with stirring until dissolved.", "4. Add the wetting agent, fill acid-proof drums."],
+        notes: [PC_MOULD_STEPS, "⛔ No hydrochloric acid in moulds — chloride pits stainless (420 / 1.2083) moulds and hardened tool steel can pick up hydrogen.", "⛔ Aluminium moulds: not this product — use 5–10% citric acid at 40 °C.", "Copper-beryllium inserts: fine at ≤ 50 °C for the normal cleaning time.", "QC: red liquid; acid content by NaOH titration.", PC_PRO_TRIAL] })) },
+    { system: "cleaning", id: "cleaning-pc-mould-rust-preventive", icon: "\u{1F6E1}️", provenance: "inhouse",
+      name: "PC Mould Channel Rust Preventive (Water-Based)",
+      nameSource: "Power Chemicals in-house range (v9.251): fills and protects mould cooling channels after descaling and during storage; also an inhibitor for mould temperature-controller (TCU) water.",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Formula", "Mould channels after cleaning, storage, TCU water", "15% nitrite", "Low"]],
+      tiers: [{
+        tier: "single", description: "Nitrite / borate / azole concentrate — protects steel and copper-beryllium.",
+        ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium nitrite", "Steel passivation", 15], ["Borax (decahydrate)", "pH buffer 9–9.5", 3], ["TTA 50% (sodium salt solution)", "Copper-beryllium / brass protection", 2]]),
+        stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Sodium metasilicate", "Silicate film on the steel, alkalinity", 8], ["Caustic soda flakes 99%", "Neutralised by the phosphoric acid (no free caustic)", 2.2], ["Phosphoric acid 85%", "Makes trisodium phosphate in the tank — phosphate film", 2.1]]),
+        stockChanges: [{ from: "Sodium nitrite + borax", to: "Metasilicate + phosphate made in the tank", perf: "lower", note: "alkaline phosphate–silicate protects freshly cleaned steel for days to weeks, not months — for long storage use the nitrite version or oil" }, { from: "TTA", to: "left out", perf: "lower", note: "copper-beryllium not filmed — dry the channels well" }],
+        dosageLines: ["After cleaning / for storage: 5% in water — fill the channels 10 min, drain and blow dry with air.", "Mould temperature controllers (closed water circuits): 1–2% at first fill, keep nitrite 600–1000 mg/L (nitrite test)."],
+        mixingSteps: ["1. Charge the water.", "2. Dissolve the borax, then the sodium nitrite.", "3. Add the TTA solution, stir 10 min, fill.", "My-stock: dissolve the caustic, add the phosphoric acid SLOWLY into it, then the metasilicate."],
+        notes: ["⛔ Never mix with acids (toxic NOx) or with amine products. Rinse the acid descaler out completely and neutralise before filling.", "Sodium nitrite is toxic if swallowed — closed circuits only.", "QC: pH 9–9.5; nitrite by titration / test kit.", PC_PRO_TRIAL]
+      }] },
+    { system: "general", id: "general-pc-mould-surface-cleaner", icon: "\u{1F9F4}", provenance: "inhouse",
+      name: "PC Mould Surface Cleaner (Plastic Residue & Release Agent)",
+      nameSource: "Power Chemicals in-house range (v9.251): solvent cleaner for mould faces, vents and ejector areas — removes gas deposits, plastic film, release agent and grease without water (no flash rust).",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Formula", "Mould faces, vents, slides, ejectors", "100% solvent", "Medium"]],
+      tiers: [{
+        tier: "single", description: "Fast-drying solvent blend — wipe, brush or fill into trigger / aerosol cans.",
+        ingredients: pcProTable([["Aliphatic solvent (dearomatised kerosene / D40)", "Dissolves grease, wax and release agent", 45], ["Isopropanol (IPA)", "Fast evaporation, removes polar residues", 35], ["Butyl glycol", "Softens gas deposits and plastic film", 20]]),
+        dosageLines: ["Use neat on a cool mould (< 40 °C): spray or brush, leave 1–2 min, wipe with a lint-free cloth; brass brush on stubborn vent deposits.", "Follow with the PC Mould Rust-Preventive Oil if the mould is going into storage."],
+        mixingSteps: ["1. Blend in a closed, earthed tank — no flames or sparks.", "2. Add the D40, then the IPA, then the butyl glycol; stir 10 min.", "3. Fill metal or HDPE cans with closures."],
+        notes: ["⛔ Flammable — use on cold moulds only, with ventilation; never on a hot mould or near the heater bands.", "Test on painted / plastic parts of the mould first.", "QC: clear, colourless; leaves no residue on a polished steel plate.", PC_PRO_TRIAL]
+      }] },
+    { system: "general", id: "general-pc-mould-rust-oil", icon: "\u{1F6E1}️", provenance: "inhouse",
+      name: "PC Mould Rust-Preventive Oil (Storage)",
+      nameSource: "Power Chemicals in-house range (v9.251): thin protective film for mould faces and steel parts in storage.",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Formula", "Mould faces, tools and steel parts in storage", "Oil + 10% inhibitor", "Medium"]],
+      tiers: [{
+        tier: "single", description: "Thin oil film with lanolin — wipe or spray; removed with the PC Mould Surface Cleaner before production.",
+        ingredients: pcProTable([["Mineral base oil (spindle / SN150)", "Film former", 70], ["Lanolin (wool grease)", "Rust-preventive additive — water-displacing film", 10], ["Aliphatic solvent (dearomatised kerosene / D40)", "Thins it for spraying, evaporates", 20]]),
+        dosageLines: ["Clean and dry the mould, spray or wipe a thin even film on the faces and in the vents; protects months indoors."],
+        mixingSteps: ["1. Warm the base oil to 40–50 °C.", "2. Melt in the lanolin with stirring until clear.", "3. Cool below 30 °C, add the D40, stir, fill."],
+        notes: ["For moulds making food packaging use white oil (food-grade) as the base oil.", "⛔ Combustible — keep away from heat.", "QC: clear amber liquid; humidity test: an oiled steel panel stays rust-free 48 h over warm water.", PC_PRO_TRIAL]
+      }] },
+    // ---------------------------------------------------------------- HEAT EXCHANGERS
+    { system: "cleaning", id: "cleaning-pc-phe-descaler", icon: "\u{1F9EA}", provenance: "inhouse",
+      name: "PC Plate Heat Exchanger Descaler (Chloride-Free, Stainless & Titanium-Safe)",
+      nameSource: "Power Chemicals in-house range (v9.251): circulated cleaner for plate and shell-and-tube heat exchangers with stainless, titanium or copper — no chloride, safe on EPDM / NBR gaskets at the stated temperatures.",
+      levelTable: PC_PRO_LEVELS,
+      tiers: [
+        { tier: "heavyduty", description: "Heavy carbonate scale, iron and rust — stainless / titanium plates, steel shells.",
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Phosphoric acid 85%", "Scale + iron oxide, phosphate film", 30], ["Sulfamic acid 99%", "Fast on carbonate scale, chloride-free", 8], ["TTA 50% (sodium salt solution)", "Protects copper / brazing", 1], ["Butyl glycol", "Keeps the TTA dissolved + wetting", 2], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Wetting into the plate gaps", 0.5]]),
+          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Phosphoric acid 85%", "Scale + iron oxide", 30], ["Sulfamic acid 99%", "Carbonate scale", 8], ["Butyl glycol", "Wetting", 2]]),
+          dosageLines: ["Use 1 + 4 (20%) in the circulating water; 50–60 °C; 2–6 h with back-flushing."] },
+        { tier: "professional", description: "Normal scale on plate heat exchangers.",
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Phosphoric acid 85%", "Scale + iron", 22], ["Citric acid (anhydrous)", "Chelates iron, gentle on metals", 8], ["TTA 50% (sodium salt solution)", "Copper / brazing protection", 1], ["Butyl glycol", "Keeps the TTA dissolved + wetting", 2], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Wetting", 0.5]]),
+          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Phosphoric acid 85%", "Scale + iron", 22], ["Sulfamic acid 99%", "Carbonate scale (replaces citric)", 5], ["Butyl glycol", "Wetting", 2]]),
+          dosageLines: ["Use 1 + 5 to 1 + 9 (10–17%); 45–60 °C; 2–4 h."] },
+        { tier: "moderate", description: "Copper-brazed plate heat exchangers and light scale — citric only, gentlest.",
+          ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Citric acid (anhydrous)", "Gentle scale removal + iron chelation", 25], ["TTA 50% (sodium salt solution)", "Copper / brazing protection", 1], ["Butyl glycol", "Keeps the TTA dissolved + wetting", 2], ["Nonionic surfactant (alcohol ethoxylate 7 EO)", "Wetting", 0.5]]),
+          stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Phosphoric acid 85%", "Light scale", 12], ["Butyl glycol", "Wetting", 2]]),
+          dosageLines: ["Use 1 + 4 (20%); max 40 °C and 2 h on brazed units."] }
+      ].map((t) => Object.assign(t, {
+        stockChanges: t.tier === "heavyduty" ? [{ from: "TTA", to: "left out", perf: "lower", note: "copper and brazing not protected — keep below 40 °C, short, rinse well" }, { from: "Nonionic surfactant", to: "left out (butyl glycol wets)", perf: "same", note: "" }]
+          : t.tier === "professional" ? [{ from: "Citric acid", to: "Sulfamic acid", perf: "different", note: "faster on carbonate but no iron chelation — expect more rust-coloured sludge to flush out" }, { from: "TTA", to: "left out", perf: "lower", note: "copper not protected — ≤ 40 °C, short contact" }]
+          : [{ from: "Citric acid", to: "Phosphoric acid 85%", perf: "different", note: "phosphoric is harder on copper brazing than citric — max 30 °C and 1 h on brazed units, check the first unit closely" }, { from: "TTA", to: "left out", perf: "lower", note: "" }],
+        mixingSteps: ["1. Charge the water.", "2. Mix the TTA into the butyl glycol first, then add.", "3. Add the acids (citric / sulfamic dissolve with stirring).", "4. Add the wetting agent, stir 10 min, fill acid-proof drums."],
+        notes: [PC_HX_STEPS, "Watch the solution: check pH (or acid strength) every 30 min — if pH rises above 2, add product; finished when the pH and the iron stay constant.", "⛔ No hydrochloric acid on stainless or titanium plates (chloride pitting, crevice corrosion); never fluoride on titanium.", "Gaskets: EPDM and NBR are fine with this product at ≤ 60 °C; keep solvents and oils off EPDM.", "QC: acid content by NaOH titration.", PC_PRO_TRIAL] })) },
+    { system: "cleaning", id: "cleaning-pc-hx-precleaner", icon: "\u{1F9F4}", provenance: "inhouse",
+      name: "PC HX Alkaline Pre-Cleaner (Oil, Biofilm & Mud)",
+      nameSource: "Power Chemicals in-house range (v9.251): alkaline step before the acid descaler — removes compressor oil, biofilm, slime and mud from heat exchangers so the acid reaches the scale.",
+      levelTable: [["Grade", "Use for", "Strength", "Cost"], ["Formula", "Oily / slimy / muddy exchangers (stainless, steel, copper — not aluminium)", "≈ 3% NaOH + builders", "Low"]],
+      tiers: [{
+        tier: "single", description: "Low-foam alkaline cleaner for circulation.",
+        ingredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["NaOH 50% solution", "Saponifies oil, breaks biofilm", 6], ["Sodium metasilicate", "Builder, disperses mud", 4], ["Tetrasodium EDTA 40%", "Sequestrant", 3], ["Sodium gluconate", "Sequestrant in caustic", 2], ["EO/PO block copolymer (low-foam nonionic)", "Wetting without foam in circulation", 3], ["Sodium xylene sulfonate 40%", "Hydrotrope — keeps the low-foam nonionic clear in alkali", 3]]),
+        stockIngredients: pcProTable([["Water (soft / DI)", "Carrier", "bal"], ["Caustic soda flakes 99%", "Saponifies oil, breaks biofilm", 3], ["Sodium metasilicate", "Builder, disperses mud", 6], ["Butyl glycol", "Loosens oil (no foam)", 3]]),
+        stockChanges: [{ from: "Low-foam nonionic + SXS", to: "Butyl glycol", perf: "lower", note: "no foam, weaker emulsifying — circulate longer and flush well" }, { from: "EDTA + gluconate", to: "left out", perf: "lower", note: "use soft water to make up the solution" }],
+        dosageLines: ["Use 1 + 9 to 1 + 19 (5–10%) in circulation; 50–60 °C; 2–4 h with back-flushing; drain, flush until the pH is below 9, then the acid step."],
+        mixingSteps: ["1. Charge the water, add the NaOH solution.", "2. Dissolve the metasilicate, EDTA and gluconate.", "3. Add the SXS, then the low-foam nonionic; stir 10 min, fill."],
+        notes: [PC_HX_STEPS, "⛔ Not for aluminium (e.g. some air-side fins / brazed aluminium units).", "QC: pH (1%) 12–12.5, low foam in a shake test.", PC_PRO_TRIAL]
+      }] }
+  ];
+  MANUFACTURING_FORMULAS.push(...PC_PRO_FORMULAS_4);
 
   /* ==========================================================================
      HAND-TUNED MY-STOCK RECIPES FOR EXISTING FORMULAS (v9.246)
@@ -23290,12 +23523,12 @@ var INTERNATIONAL_STANDARDS = {
   var PC_HEDP_OUT = { from: "HEDP", to: "more phosphoric acid + sulfamic acid", perf: "lower", note: "less chelation of iron — expect more rust-coloured sludge to flush out" };
   var PC_HCL_OUT = { from: "HCl", to: "Sulfamic acid", perf: "lower", note: "slower than HCl but no fumes and much gentler on steel and copper; keep below 60 °C. Sulfamic acid only dissolves to about 15% in a liquid that must survive winter — for heavy scale use about 1.5× the dose, or dissolve sulfamic powder straight into the circulating water (5–10%)" };
   var PC_SURF_OUT = { from: "OP-10 surfactant", to: "Butyl glycol", perf: "same", note: "glycol ether wets and penetrates oily scale" };
-  var PC_LABSA_OUT = { from: "LABSA surfactant", to: "more butyl glycol", perf: "lower", note: "without a surfactant the oil dissolves but emulsifies less — rinse with hot water / pressure; add a surfactant when you can" };
+  var PC_LABSA_OUT = { from: "LABSA surfactant", to: "butyl glycol", perf: "lower", note: "without a surfactant the oil dissolves but emulsifies less — rinse with hot water / pressure; add a surfactant when you can" };
   var PC_STOCK_RECIPES = {
     "general-pc-alkaline-degreaser": {
-      heavyduty: { rows: [["Water", "Carrier", "bal"], ["Caustic soda flakes 99%", "Saponifies fats/oils, main alkalinity", 6], ["Sodium metasilicate", "Alkaline builder, soil dispersion", 10], ["Butyl glycol", "Solvent — softens heavy grease", 10]], changes: [PC_LABSA_OUT] },
-      professional: { rows: [["Water", "Carrier", "bal"], ["Caustic soda flakes 99%", "Alkalinity", 3], ["Sodium metasilicate", "Builder", 8], ["Butyl glycol", "Solvent", 9]], changes: [PC_LABSA_OUT] },
-      moderate: { rows: [["Water", "Carrier", "bal"], ["Sodium metasilicate", "Mild builder", 6], ["Butyl glycol", "Solvent", 8]], changes: [PC_LABSA_OUT, { from: "Caustic (only for neutralising LABSA)", to: "left out", perf: "same", note: "no LABSA to neutralise" }] } },
+      heavyduty: { rows: [["Water", "Carrier", "bal"], ["Caustic soda flakes 99%", "Saponifies fats/oils, main alkalinity", 6], ["Sodium metasilicate", "Alkaline builder, soil dispersion", 10], ["Butyl glycol", "Solvent — softens heavy grease (kept at 5%: more separates out of this much alkali)", 5]], changes: [PC_LABSA_OUT] },
+      professional: { rows: [["Water", "Carrier", "bal"], ["Caustic soda flakes 99%", "Alkalinity", 3], ["Sodium metasilicate", "Builder", 8], ["Butyl glycol", "Solvent", 5]], changes: [PC_LABSA_OUT] },
+      moderate: { rows: [["Water", "Carrier", "bal"], ["Sodium metasilicate", "Mild builder", 6], ["Butyl glycol", "Solvent", 6]], changes: [PC_LABSA_OUT, { from: "Caustic (only for neutralising LABSA)", to: "left out", perf: "same", note: "no LABSA to neutralise" }] } },
     "general-pc-acidic-degreaser": {
       heavyduty: { rows: [["Water", "Carrier", "bal"], ["Phosphoric acid 85%", "Removes rust / mineral film, phosphate film", 25], ["Sulfamic acid 99%", "Dissolves carbonate scale", 6], ["Butyl glycol", "Solvent + wetting", 13]], changes: [PC_LABSA_OUT, { from: "Acid corrosion inhibitor", to: "left out", perf: "lower", note: "carbon steel: short contact, rinse and dry / neutralise after" }] },
       professional: { rows: [["Water", "Carrier", "bal"], ["Phosphoric acid 85%", "Rust / mineral film", 18], ["Butyl glycol", "Solvent + wetting", 8]], changes: [PC_LABSA_OUT, { from: "Acid corrosion inhibitor", to: "left out", perf: "lower", note: "short contact on carbon steel" }] },
@@ -23344,6 +23577,102 @@ var INTERNATIONAL_STANDARDS = {
       t.stockChanges = r.changes;
     });
   });
+
+  /* Formulator's desk review of the Power Chemicals range (v9.248).
+     verdict: ready | checks | test   ·   score: 1–5   ·   stock: review of the hand-tuned my-stock recipe */
+  var PC_FIRST_BATCH = "First production batch: clear and uniform after 24 h at about 5 °C and at about 45 °C, pH and SG recorded as the specification.";
+  var PC_EXPERT_REVIEWS = {
+    "tower-pc-allinone": { verdict: "checks", score: 4, strengths: ["Mainstream chemistry (PBTC / HEDP / AA-AMPS / TTA) at normal commercial active levels.", "PBTC carries the high-hardness grades and tolerates chlorine better than HEDP."], risks: ["Tolyltriazole stays dissolved only when the product is alkaline — finish pH raised to 9–10 in this review.", "The caustic needed depends on how acidic your PBTC / HEDP lots are — always neutralise by pH, not by weight."], checks: [PC_FIRST_BATCH, "Product stays clear after 1:100 dilution in hard tap water (no calcium-phosphonate haze)."] },
+    "chiller-pc-nitrite-borate": { verdict: "ready", score: 4.5, strengths: ["Textbook closed-loop program; dosing and control by the nitrite test are well established.", "Heavy grade adds silicate and nitrate for aluminium and solder."], risks: ["Heavy grade reduced to 30% nitrite in this review — 35% was close to crystallising on cold nights.", "Nitrite-reducing bacteria in poorly maintained loops (biocide needed)."], checks: [PC_FIRST_BATCH] },
+    "chiller-pc-molybdate": { verdict: "checks", score: 4, strengths: ["Standard nitrite-free program for food / hospital sites.", "HEDP + polyacrylate help where the loop has some hardness."], risks: ["Molybdate alone protects steel less well against oxygen from leaks — fix make-up losses first.", "Higher raw-material cost."], checks: [PC_FIRST_BATCH] },
+    "boiler-pc-sulfite": { verdict: "checks", score: 4.5, strengths: ["Catalysed sulfite is the standard scavenger for low / medium pressure boilers.", "Powder heavy grade avoids crystallising and shelf-life loss.", "Professional grade is now a catalysed metabisulfite liquid: 30% SMBS ≈ 40% sulfite, and the cobalt stays dissolved at its pH 4–5."], risks: ["Cobalt drops out of alkaline sulfite liquids — so the plain liquid (moderate) has no catalyst and is limited to 14.5% by solubility.", "The SMBS liquid is acidic and smells of SO2 — closed drums, ventilation; keep boiler alkalinity up on very soft feed.", "Cobalt is a CMR substance — gloves, and leave it out for food plants."], checks: [PC_FIRST_BATCH, "Sulfite assay (iodide-iodate) on the first batch and again after one month in a closed drum."] },
+    "boiler-pc-allinone": { verdict: "checks", score: 4, strengths: ["Usual one-drum program for small shell boilers."], risks: ["One product can't adjust oxygen and hardness control separately — fine for small plants only.", "Sulfite slowly oxidises in partly empty drums."], checks: [PC_FIRST_BATCH, "Sulfite assay on the first batch."] },
+    "boiler-pc-boilout": { verdict: "ready", score: 4.5, strengths: ["Classic boil-out chemistry (caustic + phosphate + silicate + wetting agent).", "TSP lowered to 6% in this review so it stays dissolved in the caustic."], risks: ["Very alkaline — handling and isolating gauge glasses / instruments."], checks: ["Dissolves clear; no sediment after 24 h."], stock: { verdict: "ready", note: "TSP made in the tank is the same chemical; butyl glycol needs a more thorough final flush." } },
+    "ro-pc-antiscalant": { verdict: "checks", score: 4, strengths: ["Phosphonate + polymer blend with typical ~20% actives and 2–5 mg/L dosing."], risks: ["Not modelled in a membrane maker's projection program — watch the first site closely.", "Incompatible with cationic coagulant carry-over."], checks: ["Product made with RO permeate; iron below 5 mg/L in the product.", "First site: normalised ΔP and salt passage (RO panel) checked weekly for the first month."] },
+    "ro-pc-cip-acid": { verdict: "ready", score: 4.5, strengths: ["2% citric acid at pH 2–3 is the membrane makers' own low-pH clean."], risks: [], checks: ["Use-solution pH 2.0–2.5 checked every clean."], stock: { verdict: "test", note: "Phosphoric / sulfamic acid is not on every membrane maker's approved list — confirm with the membrane data sheet (or test on one element) before using on customer membranes." } },
+    "ro-pc-cip-alkaline": { verdict: "ready", score: 4.5, strengths: ["EDTA + tripolyphosphate + SDS at pH 11.5–12 matches the membrane makers' high-pH clean."], risks: ["Tripolyphosphate near its solubility in the concentrate — keep it dissolved warm."], checks: ["Concentrate clear at 5 °C; use-solution pH ≤ 12."], stock: { verdict: "checks", note: "Alkaline phosphate only — weaker on biofilm and organics; fine for light fouling." } },
+    "cleaning-pc-sulfamic-indicator": { verdict: "checks", score: 4, strengths: ["Inhibited sulfamic acid is the safest strong descaler for steel, copper and stainless.", "Methyl orange gives a visible end point (red → yellow)."], risks: ["Liquids capped at ~12% sulfamic so they stay dissolved in winter; they slowly hydrolyse — use within ~6 months.", "Hexamine releases a little formaldehyde in acid — ventilate."], checks: [PC_FIRST_BATCH, "Acid content by NaOH titration on the first batch and after 3 months."], stock: { verdict: "checks", note: "No inhibitor: on carbon steel keep below 50 °C and under 4 h, then neutralise and passivate." } },
+    "cleaning-pc-phosphoric-descaler": { verdict: "ready", score: 4.5, strengths: ["Phosphoric acid cleaners are forgiving on steel and leave a phosphate film for painting."], risks: ["Hexamine is a weaker inhibitor in phosphoric than in HCl — keep soak times sensible.", "Attacks zinc / galvanising."], checks: ["Acid content by titration."], stock: { verdict: "ready", note: "Without inhibitor phosphoric acid is still mild on steel; sulfamic speeds up carbonate removal." } },
+    "general-pc-solvent-degreaser": { verdict: "checks", score: 3.5, strengths: ["High glycol-ether load with surfactants and builders — effective on heavy oil and grease."], risks: ["Glycol ether + surfactant in salty alkaline water can separate — hydrotrope (SXS) added and silicate trimmed in this review."], checks: [PC_FIRST_BATCH, "No layer forms after a 24 h freeze–thaw cycle."], stock: { verdict: "checks", note: "Butyl glycol kept at 12% with less silicate so it doesn't separate; rinses less freely without surfactant — check the 24 h stability." } },
+    "general-pc-al-safe-degreaser": { verdict: "checks", score: 4, strengths: ["Silicate-inhibited, caustic-free cleaning is the standard way to protect aluminium."], risks: ["Alloys differ — always test on the customer's part.", "Nonionic clouding in the alkaline salts — hydrotrope added in this review."], checks: [PC_FIRST_BATCH, "10-minute contact on a scrap aluminium piece: no darkening or etching."], stock: { verdict: "checks", note: "Silicate + butyl glycol only; rinse well. Test on the actual alloy." } },
+    "tower-pc-isothiazolinone": { verdict: "test", score: 3, strengths: ["CMIT/MIT is a standard broad-spectrum non-oxidising biocide."], risks: ["Diluted isothiazolinone loses activity unless enough magnesium (or copper) stabiliser is present — the main failure mode of home-made 1.5% products."], checks: ["Stability: keep a sample 4 weeks at 40 °C; active loss must stay below ~10% (supplier assay), or buy a ready 1.5% product."] },
+    "tower-pc-glut-quat": { verdict: "ready", score: 4, strengths: ["Common commercial blend (glutaraldehyde + quat); good on biofilm, algae and SRB."], risks: ["Quat foams; never with anionic products."], checks: ["Clear liquid, pH 3–5."] },
+    "tower-pc-biodispersant": { verdict: "ready", score: 4.5, strengths: ["Simple nonionic / EO-PO blend; low risk."], risks: [], checks: ["Clear liquid; low foam in a shake test."] },
+    "tower-pc-galvanised-inhibitor": { verdict: "checks", score: 3.5, strengths: ["Phosphonate + orthophosphate + polymer is the usual white-rust-control approach."], risks: ["Success depends more on passivation and keeping tower pH ≤ 8.3 in the first weeks than on the product.", "Product pH raised to 9–9.5 in this review so the TTA stays dissolved."], checks: [PC_FIRST_BATCH, "First site: inspect galvanised surfaces after 4–6 weeks."] },
+    "chiller-pc-precommission": { verdict: "ready", score: 4.5, strengths: ["Mild alkaline dispersant clean in line with BSRIA BG29 practice."], risks: ["Tripolyphosphate near solubility — dissolve warm."], checks: ["Dissolves clear."], stock: { verdict: "ready", note: "Alkaline phosphate + silicate + glycol ether — flush longer to remove fines without the polymer dispersant." } },
+    "chiller-pc-inhibited-glycol": { verdict: "checks", score: 3.5, strengths: ["Nitrite-, amine- and silicate-free inhibitor package; MPG grade for food sites."], risks: ["Salts dissolve poorly in neat glycol — water raised to 4% and benzoate to 2.5% in this review."], checks: ["Concentrate clear at 5 °C after 24 h; reserve alkalinity / pH 8.5–10 at 30% dilution."] },
+    "boiler-pc-condensate-amine": { verdict: "ready", score: 4.5, strengths: ["Standard neutralising-amine blend with short-, medium- and long-distance amines."], risks: ["Flammable neat amines during mixing; culinary-steam limits."], checks: ["Total amine by acid titration."] },
+    "boiler-pc-phosphate-conditioner": { verdict: "ready", score: 4, strengths: ["Conventional phosphate + polymer + lignosulfonate internal treatment."], risks: ["TSP kept within its solubility in this review (7.5% in the heavy grade)."], checks: [PC_FIRST_BATCH] },
+    "ro-pc-dechlorinator": { verdict: "ready", score: 5, strengths: ["Plain SMBS solution — the industry standard."], risks: ["Loses strength in air — weekly make-up."], checks: [] },
+    "ro-pc-resin-iron-cleaner": { verdict: "ready", score: 4, strengths: ["Phosphoric + citric acid removes iron from cation resin without damaging it."], risks: ["Doesn't fix the cause (iron in the feed)."], checks: [], stock: { verdict: "ready", note: "Phosphoric with a little sulfamic works; no chelation, so repeat if the resin stays brown." } },
+    "ro-pc-resin-organic-cleaner": { verdict: "ready", score: 5, strengths: ["Warm 10% brine + 2% caustic is the standard organic-fouling clean."], risks: ["Keep anion resin below 40 °C."], checks: [] },
+    "cleaning-pc-neutraliser": { verdict: "ready", score: 4.5, strengths: ["Alkaline phosphate–silicate neutralise-and-passivate step is standard after acid cleaning."], risks: [], checks: ["End pH of the rinse 9.5–10.5."], stock: { verdict: "ready", note: "Caustic + in-tank TSP + silicate; watch that the rinse doesn't go above pH 11." } },
+    "general-pc-solvent-cold-cleaner": { verdict: "checks", score: 3.5, strengths: ["Emulsifiable hydrocarbon cleaners are standard for tar, wax and heavy grease."], risks: ["A single 7-EO emulsifier can give a coarse emulsion — check it self-emulsifies.", "Combustible."], checks: ["1 part in 10 parts water: milky, even emulsion with no oil layer after 10 min."], stock: { verdict: "test", note: "Butyl glycol in water is a different product (not a solvent cleaner) — test on the customer's soil first." } },
+    "general-pc-floor-degreaser": { verdict: "checks", score: 4, strengths: ["Low-foam caustic / silicate cleaner suited to scrubber-driers."], risks: ["EO/PO nonionic clouds in strong alkali — hydrotrope added in this review."], checks: [PC_FIRST_BATCH, "Low foam in a 1% shake test."], stock: { verdict: "ready", note: "Caustic + silicate + a little butyl glycol: no foam, less emulsifying." } },
+    "chiller-pc-coil-cleaner": { verdict: "checks", score: 4, strengths: ["Silicate-protected, caustic-free alkaline foam is the standard safe chemistry for aluminium-fin coils.", "Foam (SLES) clings to vertical coils; tripolyphosphate disperses the clay so it rinses off without pressure.", "Hydrotrope keeps the surfactants and butyl glycol stable in the salts."], risks: ["Long contact or letting it dry on the fins can dull bare aluminium — keep 5–10 min and rinse well.", "Old corroded fins can shed when cleaned — warn the customer first."], checks: [PC_FIRST_BATCH, "Scrap aluminium fin in the 1 + 3 solution for 15 min: no darkening or etching."], stock: { verdict: "checks", note: "No foam and weaker wetting (no surfactant) — works, but needs longer contact and re-spraying on heavy dirt. Check the 24 h stability and the aluminium test." } },
+    "boiler-pc-deha": { verdict: "ready", score: 4.5, strengths: ["DEHA in water is a standard commercial volatile scavenger (15–25%); scavenges and passivates without adding TDS.", "Moderate grade combines it with the usual short / long-distance amine pair."], risks: ["Slow in cold feedwater — needs a deaerator or hot feed tank.", "Neat DEHA and amines are flammable during mixing."], checks: ["Clear liquid; DEHA by test kit on a diluted sample."] },
+    "boiler-pc-antifoam": { verdict: "test", score: 3.5, strengths: ["Low-cloud-point polyglycol is the right antifoam type for steam boilers (silicones deposit)."], risks: ["Grades of EO/PO polyglycol differ a lot in how well they knock foam down at boiler temperature — the grade must be proven.", "Antifoam hides the cause (high TDS / alkalinity, oil) — fix that first."], checks: ["Clear at 5 °C after 24 h.", "Boiling foam test on the customer's boiler water with 5 mg/L product against a blank before selling."] },
+    "tower-pc-copper-inhibitor": { verdict: "ready", score: 5, strengths: ["Plain dilution of TTA sodium salt, kept alkaline — the industry's standard copper booster."], risks: ["Chlorine destroys azoles slowly — dose after the shock."], checks: ["Clear liquid, pH 11–12."] },
+    "tower-pc-bromide-activator": { verdict: "ready", score: 5, strengths: ["Sodium bromide solution is the standard way to get bromine chemistry from cheap hypochlorite; works at pH 8–9 and with ammonia."], risks: ["Never premix with hypochlorite in storage."], checks: ["Clear liquid, SG about 1.41."] },
+    "tower-pc-dbnpa": { verdict: "checks", score: 4, strengths: ["20% DBNPA in polyethylene glycol is how the commercial product is made; fast kill and short life suit RO and towers."], risks: ["DBNPA hydrolyses in water and at higher pH — product must stay acidic and cool.", "Powder is very harmful to the eyes and a skin sensitiser — full PPE while mixing."], checks: [PC_FIRST_BATCH, "Active assay (supplier method) on the first batch and after 3 months at room temperature."] },
+    "tower-pc-algaecide": { verdict: "ready", score: 4.5, strengths: ["Plain dilution of BAC 50% — standard tower algaecide."], risks: ["Foams; precipitated by anionic products."], checks: ["Clear liquid."] },
+    "tower-pc-silicone-antifoam": { verdict: "ready", score: 4, strengths: ["Diluting a 30% silicone emulsion with a thickener and preservative is the normal way to make a 10% product."], risks: ["Emulsion breaks with heat, hard water or high shear while diluting — cold soft water, slow stirring."], checks: ["No cream layer or oil spots after 2 weeks."] },
+    "cleaning-pc-hcl-descaler": { verdict: "checks", score: 4, strengths: ["Inhibited HCl is the fastest, cheapest descaler for heavy carbonate scale on steel and copper."], risks: ["Hexamine is a moderate inhibitor and slowly breaks down in the acid — use within 3 months, keep below 50 °C.", "Chloride: never on stainless steel; never on galvanised or aluminium."], checks: ["Acid content by titration.", "Inhibitor check: a mild-steel nail in the 1 + 3 solution for 2 h gives far less gassing / weight loss than in plain acid of the same strength."], stock: { verdict: "checks", note: "Phosphoric + sulfamic without inhibitor: slower than HCl and safer on metals, but keep below 50 °C and under 6 h on carbon steel." } },
+    "cleaning-pc-mould-descaler": { verdict: "checks", score: 4.5, strengths: ["Inhibited phosphoric + sulfamic is the chloride-free chemistry used by commercial mould descalers; phosphate film limits flash rust.", "Colour end point tells the operator when to change the solution."], risks: ["Not for aluminium moulds (use citric acid).", "Hexamine slowly breaks down in acid — use within about 6 months."], checks: [PC_FIRST_BATCH, "Acid content by titration; a tool-steel offcut 1 h at 50 °C stays grey, no heavy gassing."], stock: { verdict: "checks", note: "No inhibitor or indicator: keep to 40 °C and short times, watch the pH of the return, neutralise and protect straight away." } },
+    "cleaning-pc-mould-rust-preventive": { verdict: "ready", score: 4.5, strengths: ["Nitrite–borate–azole is the classic water-based protection for steel and copper alloys (same chemistry as the closed-loop inhibitor)."], risks: ["Must not meet acid residues — neutralise first."], checks: ["pH 9–9.5; nitrite by test kit."], stock: { verdict: "checks", note: "Alkaline phosphate–silicate: short-term protection only (days–weeks); for storage use the nitrite version or the rust-preventive oil." } },
+    "general-pc-mould-surface-cleaner": { verdict: "ready", score: 4, strengths: ["D40 / IPA / glycol-ether blends are the normal water-free mould cleaners — no flash rust, fast drying."], risks: ["Flammable — cold moulds only."], checks: ["Leaves no residue on a polished steel plate."] },
+    "general-pc-mould-rust-oil": { verdict: "checks", score: 4, strengths: ["Mineral oil + lanolin + solvent is a long-established thin-film rust preventive."], risks: ["Lanolin grades differ; it can haze in the cold."], checks: ["Clear after 24 h at 5–10 °C (warm and shake if hazy).", "Humidity test: oiled steel panel rust-free after 48 h over warm water."] },
+    "cleaning-pc-phe-descaler": { verdict: "checks", score: 4.5, strengths: ["Phosphoric / sulfamic / citric with no chloride is what plate-heat-exchanger makers recommend for stainless and titanium.", "Grades matched to the unit: citric-only for copper-brazed exchangers."], risks: ["Brazed units: copper braze is still attacked by long, hot acid — stick to the time and temperature limits."], checks: [PC_FIRST_BATCH, "Acid content by titration."], stock: { verdict: "checks", note: "Phosphoric + sulfamic without azole: fine on stainless / titanium; on copper-brazed units keep ≤ 30–40 °C and short." } },
+    "cleaning-pc-hx-precleaner": { verdict: "ready", score: 4.5, strengths: ["Caustic + silicate + chelants + low-foam surfactant is the standard alkaline CIP step for oil and biofilm before the acid."], risks: ["Not for aluminium."], checks: ["pH (1%) 12–12.5; low foam."], stock: { verdict: "ready", note: "Caustic + metasilicate + butyl glycol: no foam, less emulsifying — circulate longer." } },
+    // existing handbook formulas — review of the hand-tuned my-stock recipes only
+    "chiller-rust-scale": { stockOnly: true, stock: { verdict: "checks", note: "Phosphoric / sulfamic without azole or dispersant: copper unprotected (≤ 40 °C, short contact, passivate after); the medium stock grade is not galvanised-safe." } },
+    "tower-descaler": { stockOnly: true, stock: { verdict: "checks", note: "Phosphoric (+ sulfamic) cleaner; no azole — rinse and passivate copper." } },
+    "tower-hx-cleaner": { stockOnly: true, stock: { verdict: "checks", note: "Sulfamic acid is safe on stainless and copper below 60 °C; no azole — keep it short and rinse." } },
+    "boiler-descaler": { stockOnly: true, stock: { verdict: "test", note: "No inhibitor for boiler steel — run a coupon test (or buy 1–3% hexamine) before using it on a customer's boiler." } },
+    "chiller-ultra-heavy-cleaner": { stockOnly: true, stock: { verdict: "checks", note: "Strong phosphoric / sulfamic cleaner without azole or inhibitor — monitor iron in the solution and stop when it levels off." } },
+    "chiller-passivation": { stockOnly: true, stock: { verdict: "ready", note: "Alkaline phosphate–silicate passivation is a standard alternative to HEDP." } },
+    "ro-cip-cleaner": { stockOnly: true, stock: { verdict: "test", note: "Check that the membrane maker allows phosphoric / sulfamic acid before using it." } },
+    "general-pc-alkaline-degreaser": { verdict: "checks", score: 4, strengths: ["Classic built alkaline degreaser: caustic saponifies, metasilicate builds and protects yellow metals, LABSA neutralised in place gives wetting and keeps the butyl glycol in solution.", "Moderate grade is nearly caustic-free (only enough NaOH to neutralise the LABSA)."], risks: ["Heavy Duty is near the limit of how much glycol ether stays mixed with 16% alkali — keep butyl glycol at 6% or less.", "Heavy Duty / Professional are not for aluminium, galvanised or painted surfaces."], checks: [PC_FIRST_BATCH, "1% solution pH: Heavy Duty 12.5–13, Moderate 11–12."], stock: { verdict: "checks", note: "No surfactant; butyl glycol kept at 5–6% so it doesn't separate from the caustic / silicate — check 24 h stability." } },
+    "general-pc-acidic-degreaser": { verdict: "checks", score: 4, strengths: ["Phosphoric acid + LABSA + butyl glycol is the standard acid degreaser / metal-prep cleaner — removes oil and light rust in one step and leaves a phosphate film."], risks: ["The 'acid corrosion inhibitor' line must be a real material — use hexamine (urotropine) 1% or a commercial phosphoric-acid inhibitor.", "Attacks zinc / galvanising; short contact on aluminium only."], checks: [PC_FIRST_BATCH, "Acid content by NaOH titration."], stock: { verdict: "checks", note: "No surfactant or inhibitor; short contact on carbon steel." } },
+  };
+  Object.keys(PC_EXPERT_REVIEWS).forEach((id) => {
+    const g = MANUFACTURING_FORMULAS.find((x) => x.id === id);
+    if (!g) return;
+    const r = PC_EXPERT_REVIEWS[id];
+    if (!r.stockOnly) g.review = r;
+    if (r.stock) g.stockReview = r.stock;
+  });
+
+  /* v9.250: the complete Power Chemicals product range — one formula for every job in
+     towers, chillers / closed loops, boilers, RO / resin, cleaning and oil & grease. */
+  var PC_PRODUCT_RANGE = [
+    { system: "tower", title: "Cooling towers", items: [
+      ["Scale + corrosion + copper (all-in-one)", ["tower-pc-allinone"]], ["Galvanised towers — white-rust control", ["tower-pc-galvanised-inhibitor"]], ["Copper / yellow-metal booster", ["tower-pc-copper-inhibitor"]],
+      ["Oxidising biocide — bromine from hypochlorite", ["tower-pc-bromide-activator"]], ["Non-oxidising biocide — broad spectrum", ["tower-pc-isothiazolinone"]], ["Non-oxidising biocide — fast kill", ["tower-pc-dbnpa"]],
+      ["Shock biocide — biofilm, SRB, Legionella risk", ["tower-pc-glut-quat"]], ["Algaecide", ["tower-pc-algaecide"]], ["Biodispersant", ["tower-pc-biodispersant"]], ["Antifoam", ["tower-pc-silicone-antifoam"]],
+      ["Descaler — heavy scale (offline)", ["cleaning-pc-hcl-descaler", "cleaning-pc-sulfamic-indicator"]], ["Galvanised-safe descaler", ["tower-zinc-safe-descaler"]], ["Passivation of new galvanised towers", ["tower-zinc-passivation-two-part"]]] },
+    { system: "chiller", title: "Chillers & closed loops", items: [
+      ["Corrosion inhibitor — nitrite", ["chiller-pc-nitrite-borate"]], ["Corrosion inhibitor — nitrite-free (food / hospitals)", ["chiller-pc-molybdate"]], ["Inhibited glycol (antifreeze)", ["chiller-pc-inhibited-glycol"]],
+      ["Copper booster", ["tower-pc-copper-inhibitor"]], ["Closed-loop biocide", ["tower-pc-isothiazolinone", "tower-pc-glut-quat"]], ["Pre-commissioning / flushing cleaner", ["chiller-pc-precommission"]],
+      ["Rust & scale remover", ["chiller-rust-scale"]], ["Neutralise + passivate after acid cleaning", ["cleaning-pc-neutraliser"]], ["Air-cooled condenser coil cleaner", ["chiller-pc-coil-cleaner"]]] },
+    { system: "boiler", title: "Steam boilers", items: [
+      ["Oxygen scavenger — sulfite (powder / catalysed liquid)", ["boiler-pc-sulfite"]], ["Oxygen scavenger — volatile, no TDS (DEHA)", ["boiler-pc-deha"]], ["Phosphate / polymer conditioner", ["boiler-pc-phosphate-conditioner"]],
+      ["All-in-one for small boilers", ["boiler-pc-allinone"]], ["Condensate neutralising amine", ["boiler-pc-condensate-amine"]], ["Antifoam (carry-over)", ["boiler-pc-antifoam"]],
+      ["Boil-out of new / repaired boilers", ["boiler-pc-boilout"]], ["Descaler", ["cleaning-pc-hcl-descaler", "cleaning-pc-sulfamic-indicator"]]] },
+    { system: "ro", title: "RO, demin & resin", items: [
+      ["Antiscalant", ["ro-pc-antiscalant"]], ["Dechlorinator", ["ro-pc-dechlorinator"]], ["Membrane-safe biocide", ["tower-pc-dbnpa"]], ["CIP — low pH (scale, metals)", ["ro-pc-cip-acid"]],
+      ["CIP — high pH (organics, biofilm)", ["ro-pc-cip-alkaline"]], ["Resin cleaner — iron / manganese", ["ro-pc-resin-iron-cleaner"]], ["Resin cleaner — organic fouling", ["ro-pc-resin-organic-cleaner"]]] },
+    { system: "cleaning", title: "Cleaners & descalers", items: [
+      ["Inhibited hydrochloric descaler (fastest)", ["cleaning-pc-hcl-descaler"]], ["Sulfamic descaler with colour indicator (safe on most metals)", ["cleaning-pc-sulfamic-indicator"]], ["Phosphoric descaler & rust remover", ["cleaning-pc-phosphoric-descaler"]],
+      ["Post-acid neutraliser & passivator", ["cleaning-pc-neutraliser"]], ["Condenser coil cleaner (aluminium-safe)", ["chiller-pc-coil-cleaner"]]] },
+    { system: "moulds-hx", title: "Injection moulds & heat exchangers", items: [
+      ["Mould cooling-channel descaler (colour indicator)", ["cleaning-pc-mould-descaler"]], ["Mould channel rust preventive / TCU inhibitor", ["cleaning-pc-mould-rust-preventive"]], ["Mould surface cleaner (plastic residue, release agent)", ["general-pc-mould-surface-cleaner"]],
+      ["Mould rust-preventive oil (storage)", ["general-pc-mould-rust-oil"]], ["Heat exchanger alkaline pre-cleaner (oil, biofilm, mud)", ["cleaning-pc-hx-precleaner"]], ["Plate heat exchanger descaler (chloride-free)", ["cleaning-pc-phe-descaler"]],
+      ["Shell-and-tube descaler — steel / copper only", ["cleaning-pc-hcl-descaler", "tower-hx-cleaner"]], ["Neutralise + passivate after acid", ["cleaning-pc-neutraliser"]]] },
+    { system: "general", title: "Oil & grease removers", items: [
+      ["Alkaline degreaser (3 grades)", ["general-pc-alkaline-degreaser"]], ["Acidic degreaser — oil + rust", ["general-pc-acidic-degreaser"]], ["Solvent-boosted heavy oil & grease remover", ["general-pc-solvent-degreaser"]],
+      ["Aluminium-safe degreaser", ["general-pc-al-safe-degreaser"]], ["Emulsifiable solvent cold cleaner (tar, wax)", ["general-pc-solvent-cold-cleaner"]], ["Low-foam floor & machine degreaser", ["general-pc-floor-degreaser"]]] }
+  ];
 
 
   /* ==========================================================================
@@ -23458,12 +23787,71 @@ var INTERNATIONAL_STANDARDS = {
     { id: "chiller-r2-naoh-borax-silicate-nitrite-textbook", title: "Textbook closed-loop programme (NaOH / Borax / Silicate / Nitrite / PAA / TTA)", what: "Added a safe mixing order.", why: "Polyacrylic acid is acidic; it must be neutralised by the NaOH before the nitrite is added, or NOx is released.",
       apply: (g) => g.tiers.forEach((t) => { pcAddNote(t, PC_NITRITE_ORDER_NOTE); t.mixingSteps = ["⚠ Dissolve NaOH first → add and neutralise the polyacrylic acid → check pH ≥ 9 → only then add the sodium nitrite."].concat(t.mixingSteps || []); }), noteless: true }
   ];
+  /* v9.250: corrections to handbook formulas from the expert desk review
+     (solubility, sulfite left in acid, cobalt in alkaline liquids). */
+  // Rewrite a handbook ingredient table, keeping its own column layout. rows: [name, % , role]
+  function pcHbRows(t, rows) {
+    const header = t.ingredients[0];
+    const pc = header.findIndex((h) => /%/.test(String(h)));
+    const kc = header.findIndex((h) => /kg/i.test(String(h)));
+    const rc = header.findIndex((h, i) => i > 0 && i !== pc && i !== kc);
+    const batch = parseFloat((String(header[kc] || "").match(/(\d+)\s*kg/i) || [])[1]) || 100;
+    const kg = (p) => { const v = Math.round(p * batch) / 100; return `${v % 1 === 0 ? v.toFixed(1) : v} kg`; };
+    const out = rows.map(([n, p, role]) => header.map((h, i) => (i === 0 ? n : i === pc ? `${p}%` : i === kc ? kg(p) : i === rc ? role : "")));
+    const total = header.map((h, i) => (i === 0 ? "TOTAL" : i === pc ? "100%" : i === kc ? kg(100) : ""));
+    t.ingredients = [header].concat(out, [total]);
+  }
+  var PC_EXPERT_CORRECTIONS = [
+    { id: "boiler-oxygen-scavenger", ver: "v9.250", title: "Oxygen Scavenger (handbook)", what: "Medium: sulfite cut from 40% to 15% (a real solution). Pro: changed to a catalysed sodium metabisulfite liquid (30% SMBS ≈ 40% sulfite equivalent, cobalt stays dissolved).", why: "Sodium sulfite only dissolves to about 18 g per 100 g of cold water — 35–40% is a slurry that settles and blocks the dosing pump; cobalt drops out of an alkaline sulfite liquid, so the catalyst never reached the boiler.",
+      apply: (g) => {
+        const m = g.tiers.find((t) => t.tier === "medium"), p = g.tiers.find((t) => t.tier === "pro");
+        if (m) { pcHbRows(m, [["Sodium Sulfite (Na2SO3) anhydrous", 15, "Primary O2 scavenger — fast reaction"], ["NaOH 50% solution", 0.5, "Keeps the solution alkaline (slows air oxidation)"], ["Water", 84.5, "Carrier"]]);
+          m.mixingSteps = ["1. Add 42.25 kg water to an HDPE tank, then 0.25 kg NaOH 50%.", "2. Add 7.5 kg Na2SO3 slowly while stirring, tank covered — stir until fully dissolved (15–20 min).", "3. Fill closed drums full (air oxidises sulfite) — pump into the boiler feed line.", "⚠️ Do NOT use above 40 bar — sulfite decomposes to SO2 at high temperature / pressure."]; }
+        if (p) { p.description = "Catalysed liquid — sodium metabisulfite (acidic, so the cobalt catalyst stays dissolved). 30% SMBS = about 40% sodium sulfite equivalent: more scavenger per drum than any sulfite liquid."; 
+          pcHbRows(p, [["Sodium metabisulfite (Na2S2O5)", 30, "Oxygen scavenger — turns into sulfite in the alkaline boiler water"], ["Cobalt sulfate (CoSO4·7H2O)", 0.1, "Catalyst — stays dissolved at the product's pH 4–5"], ["Water", 69.9, "Carrier"]]);
+          p.mixingSteps = ["1. Add 34.95 kg water to an HDPE tank (ventilate — SMBS solutions smell of SO2).", "2. Dissolve 0.05 kg cobalt sulfate in a little water, add it.", "3. Add 15.0 kg sodium metabisulfite slowly with stirring until dissolved.", "4. Fill closed drums full; keep cool and closed (air oxidises it)."];
+          p.dosageLines = ["1 mg/L of dissolved oxygen needs about 20 mg/L of this product (5.9 mg SMBS) — plus the residual lost to blowdown.", "Keep 20–40 ppm sulfite (as SO3) in LP boiler water, 10–20 ppm in MP.", "Feed into the feed tank below the water level. It is acidic: on very soft, low-alkalinity feed keep enough caustic / alkalinity in the boiler (P-alkalinity in range)."];
+          pcAddNote(p, "⛔ Acidic (pH 4–5): never mix in the same drum with nitrite, hypochlorite or alkaline products. Cobalt sulfate is a CMR substance — gloves and mask; leave it out for food plants."); } } },
+    { id: "boiler-scale-inhibitor", ver: "v9.250", title: "Boiler Scale Inhibitor (handbook)", what: "Medium: TSP·12H2O cut from 25% to 18% and soda ash from 5% to 4%.", why: "25% TSP crystal (about 11% anhydrous) is above what stays dissolved in a cold store — it crystallises on the drum bottom in winter.",
+      apply: (g) => { const m = g.tiers.find((t) => t.tier === "medium"); if (!m) return;
+        pcHbRows(m, [["Na3PO4.12H2O (TSP)", 18, "Precipitates Ca2+ as Ca3(PO4)2 soft sludge"], ["Na2CO3 (Soda Ash)", 4, "Precipitates Mg2+, provides alkalinity"], ["Water", 78, "Carrier"]]);
+        m.mixingSteps = ["1. Add 39.0 kg warm water (about 40 °C) to an HDPE tank.", "2. Dissolve 2.0 kg soda ash, then 9.0 kg TSP·12H2O with stirring.", "3. Stir until clear, fill."]; } },
+    { id: "boiler-all-in-one", ver: "v9.250", title: "All-in-One Boiler Treatment (handbook)", what: "Medium: sulfite 25 → 10%, phosphate 10 → 5%, soda ash 8 → 5%. Pro: re-designed — the HEDP / polyacrylic acid are now fully neutralised with caustic (pH 10.5–11.5) before the sulfite goes in; sulfite 10%, no cobalt.", why: "The old medium grade was far above the solubility of sulfite and phosphate (it settles out). In the old pro grade the acids were not neutralised: sulfite in an acidic liquid turns to bisulfite and gives off SO2, so the scavenger was lost in the drum, and the cobalt dropped out.",
+      apply: (g) => {
+        const m = g.tiers.find((t) => t.tier === "medium"), p = g.tiers.find((t) => t.tier === "pro");
+        if (m) { pcHbRows(m, [["Na2SO3 anhydrous", 10, "Oxygen scavenger"], ["Na3PO4", 5, "Scale inhibitor — phosphate precipitation"], ["Na2CO3", 5, "Alkalinity + pH builder"], ["Water", 80, "Carrier"]]);
+          m.mixingSteps = ["1. Add 40.0 kg water, dissolve 2.5 kg soda ash and 2.5 kg Na3PO4.", "2. Add 5.0 kg Na2SO3 last, tank covered — dissolve.", "3. Fill closed drums full."]; m.dosageLines = ["Dose: 250–500 ppm of product in boiler feed water (it is now a true solution — about half the strength of the old slurry, so dose about twice as much).", "Monitor: SO3 residual 20–40 ppm | PO4 20–60 ppm | pH 10.5–12.0"]; }
+        if (p) { pcHbRows(p, [["PAA (50%)", 8, "Polymer scale inhibitor / sludge conditioner"], ["HEDP (60%)", 5, "Threshold inhibitor + chelant"], ["NaOH 50% solution", 11, "Neutralises the acids + boiler alkalinity (pH 10.5–11.5)"], ["Na3PO4", 3, "Phosphate backup"], ["Na2SO3 anhydrous", 10, "O2 scavenger — added last into the alkaline liquid"], ["Water", 63, "Carrier"]]);
+          p.mixingSteps = ["1. Add 31.5 kg water, then 5.5 kg NaOH 50%.", "2. Add 4.0 kg PAA and 2.5 kg HEDP SLOWLY with stirring (heat) — check pH 10.5–11.5, adjust with NaOH.", "3. Dissolve 1.5 kg Na3PO4.", "4. Add 5.0 kg Na2SO3 last, tank covered — dissolve; fill closed drums full."];
+          p.dosageLines = ["Dose: 150–300 ppm in feed water, set by the boiler-water tests.", "Monitor all 4 parameters: SO3, PO4, pH, hardness", "Suitable LP and lower MP boilers up to 20 bar"]; } } },
+    { id: "boiler-tannin", ver: "v9.250", title: "Tannin-Based Boiler Treatment (handbook)", what: "Sulfite 20 → 9% (medium) and 18 → 8% with the cobalt removed (pro); TSP 5 → 3% (elite).", why: "Above about 18 g sulfite per 100 g water the product crystallises in winter; cobalt precipitates in this alkaline tannin liquid (the tannin also catches it), so it adds nothing.",
+      apply: (g) => {
+        const m = g.tiers.find((t) => t.tier === "medium"), p = g.tiers.find((t) => t.tier === "pro"), e = g.tiers.find((t) => t.tier === "elite");
+        if (m) { pcHbRows(m, [["Quebracho Tannin Extract (70%)", 15, "O₂ scavenger + scale conditioner + sludge dispersant"], ["Na2SO3 (Sodium Sulfite) anhydrous", 9, "Primary O₂ scavenger — fast chemical reaction"], ["NaOH (30%)", 8, "pH buffer — maintains pH 10.5–12.0"], ["Na2CO3 (Soda Ash)", 5, "Alkalinity builder + secondary scale conditioner"], ["Water", 63, "Carrier"]]);
+          m.mixingSteps = ["1. Add 31.5 kg water  2. Add 4.5 kg Na2SO3 — stir until dissolved", "3. Add 2.5 kg Na2CO3 — stir  4. Add 4.0 kg NaOH 30% slowly — stir", "5. Add 7.5 kg tannin extract — stir 20 min until dark brown uniform product", "Final: dark brown liquid | pH 11.0–12.5"]; }
+        if (p) { p.description = "Tannin + sulfite + phosphate + NaOH + dispersant. Professional LP boiler all-in-one treatment (v9.250: sulfite kept within its solubility; cobalt removed — it precipitates in this alkaline liquid)."; pcHbRows(p, [["Quebracho Tannin Extract (70%)", 12, "O₂ scavenger + scale/sludge conditioner"], ["Na2SO3 anhydrous", 8, "Primary O₂ scavenger"], ["Na3PO4.12H2O (TSP)", 6, "Phosphate — hardness backup precipitation"], ["PAA (50%)", 8, "Sludge dispersant — keeps precipitates mobile"], ["NaOH (30%)", 8, "pH buffer"], ["Na2CO3", 4, "Alkalinity"], ["Water", 54, "Carrier"]]);
+          p.mixingSteps = ["1. Add 27.0 kg water, then 4.0 kg NaOH 30% and 2.0 kg Na2CO3.", "2. Add 4.0 kg PAA slowly (neutralised by the alkali), then 3.0 kg TSP.", "3. Add 4.0 kg Na2SO3, tank covered — dissolve.", "4. Add 6.0 kg tannin extract — stir 20 min; pH 11–12.5."]; }
+        if (e) { const rows = e.ingredients.slice(1).filter((r) => String(r[0]).toUpperCase() !== "TOTAL").map((r) => [r[0], pcParsePctCell(r[2]), r[1]]);
+          rows.forEach((r) => { if (/Na3PO4/.test(r[0])) r[1] = 3; if (/^Water/.test(r[0])) r[1] = 35; });
+          pcHbRows(e, rows); } } },
+    { id: "tower-zinc-passivation-two-part", ver: "v9.250", title: "Zinc Passivation — Part B", what: "Specified the trisodium phosphate as the crystal (·12H2O) form at 20%; anhydrous TSP must not go above 9%.", why: "20% of anhydrous TSP is about twice what stays dissolved in cold water; 20% of the 12-hydrate is about 8.6% anhydrous and stays clear.",
+      apply: (g) => { const b = g.tiers.find((t) => t.tier === "partB"); if (!b) return;
+        b.ingredients = b.ingredients.map((r, i) => (i > 0 && /orthophosphate/i.test(String(r[0])) ? [`Trisodium phosphate ·12H2O (technical grade crystal)`].concat(r.slice(1)) : r));
+        pcAddNote(b, "If you only have anhydrous TSP: use 9% (2.25 kg in 25 kg) and 91% water."); } }
+,
+    { id: "tower-hx-cleaner", ver: "v9.251", title: "Heat Exchanger Cleaner (handbook)", what: "Dose changed from 5–8 kg per ton to 1 + 4 … 1 + 9 (10–20% product) with acid-strength checks; the Elite (HCl) grade is now limited to shell-and-tube exchangers with steel / copper.", why: "5–8 kg per ton gives only 0.1–0.2% acid in the circuit — it dissolves about 1 g of scale per litre and is used up long before a scaled exchanger is clean. Hydrochloric acid pits stainless-steel and titanium plates (chloride, crevices under the gaskets).",
+      apply: (g) => g.tiers.forEach((t) => {
+        t.dosageLines = [t.tier === "medium" ? "Use 1 + 4 (20% product ≈ 4% citric acid) in the circulating water; 50–60 °C." : t.tier === "pro" ? "Use 1 + 5 to 1 + 9 (10–17% product) in the circulating water; 45–60 °C." : "Use 1 + 5 to 1 + 9 (10–17% product); 50–60 °C; 4–6 h max.", "Check the pH / acid strength every 30 min: add product when the pH rises above 2; finished when pH and iron stay constant.", "Then flush, neutralise (1–2% PC Post-Acid Neutraliser) and flush."].concat((t.dosageLines || []).filter((d) => !/per ton/i.test(d)));
+        if (t.tier === "elite") pcAddNote(t, "⛔ HCl grade: shell-and-tube with carbon steel / copper only — NEVER stainless-steel or titanium plate heat exchangers (chloride pitting); use the PC Plate Heat Exchanger Descaler for those."); }) }
+  ];
+  PC_LIBRARY_CORRECTIONS.push(...PC_EXPERT_CORRECTIONS);
+
   var PC_APPLIED_CORRECTIONS = [];
   PC_LIBRARY_CORRECTIONS.forEach((c) => {
     const g = MANUFACTURING_FORMULAS.find((x) => x.id === c.id);
     if (!g) return;
     c.apply(g);
-    if (!c.noteless) g.tiers.forEach((t) => pcAddNote(t, `🔧 Corrected v9.233: ${c.what} Why: ${c.why}`));
+    if (!c.noteless) g.tiers.forEach((t) => pcAddNote(t, `🔧 Corrected ${c.ver || "v9.233"}: ${c.what} Why: ${c.why}`));
     PC_APPLIED_CORRECTIONS.push(c);
   });
   MANUFACTURING_FORMULAS.forEach((g) => {
@@ -52176,6 +52564,7 @@ function ManufacturingFormulaTierBlock({ tier }) {
         ["standard", "stock"].map((k) => pcEl("button", { key: k, type: "button", "data-tier-basis": k, className: `system-tab ${show === k ? "active" : ""}`, onClick: () => setLocalBasis(k), style: { padding: "1px 9px", fontSize: 11 } }, k === "standard" ? "Standard" : "My stock"))),
       sv && sv.compatStandard.length > 0 && show === "standard" && pcEl("div", { style: { fontSize: 11.5, color: "#FF5C5C", fontWeight: 700, marginBottom: 6 } }, sv.compatStandard.map((m, i) => pcEl("div", { key: i }, `⛔ ${m}`))),
       show === "stock" && sv && pcEl(PcStockNotes, { sv }),
+      show === "stock" && sv ? pcEl(PcExpertChecksView, { table: sv.table, stock: true }) : tier.ingredients && pcEl(PcExpertChecksView, { table: tier.ingredients }),
       show === "stock" && sv && pcEl("table", { className: "asc-formula-table", "data-stock-table": "1", style: { marginBottom: 8 } },
         pcEl("thead", null, pcEl("tr", null, sv.table[0].map((h, i) => pcEl("th", { key: i }, h)))),
         pcEl("tbody", null, sv.table.slice(1).map((row, ri) => {
@@ -52217,7 +52606,8 @@ function ManufacturingFormulaTierBlock({ tier }) {
       ] }),
       expanded && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { padding: "12px 14px", background: "var(--bg-inset)" }, children: [
         group.referenceOnly && pcEl("div", { style: { fontSize: 11.5, color: "#B8A15A", background: "rgba(184,161,90,.08)", border: "1px solid rgba(184,161,90,.35)", borderRadius: 8, padding: "6px 10px", marginBottom: 8 } }, "\u{1F4D6} Reference only: this entry is background data, a dosing guide, a protocol or a documented warning, not a manufacturing recipe. It can't be scaled into a batch."),
-        pcEl("div", { "data-lab-trial-note": "1", style: { fontSize: 11.5, color: "#E08A2E", background: "rgba(224,138,46,.07)", border: "1px solid rgba(224,138,46,.35)", borderRadius: 8, padding: "6px 10px", marginBottom: 10 } }, PC_LAB_TRIAL_NOTE),
+        pcEl(PcExpertReviewPanel, { group }),
+        !group.review && pcEl("div", { "data-lab-trial-note": "1", style: { fontSize: 11.5, color: "#E08A2E", background: "rgba(224,138,46,.07)", border: "1px solid rgba(224,138,46,.35)", borderRadius: 8, padding: "6px 10px", marginBottom: 10 } }, PC_LAB_TRIAL_NOTE),
         group.provenance === "research" &&/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { fontSize: 11, color: "#FF8A65", background: "rgba(255,138,101,.08)", border: "1px solid rgba(255,138,101,.3)", borderRadius: 8, padding: "6px 10px", marginBottom: 10, fontStyle: "italic" }, children: "\u{1F52C} Research-Sourced — from external patent/scientific literature, not your handbook. Not field-tested in your own production. Verify against the original source and pilot-test before commercial use." }),
         group.levelTable && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("table", { className: "asc-formula-table", style: { marginBottom: 10 }, children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", { children: group.levelTable[0].map((h, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", { children: h }, i)) }) }),
@@ -52576,11 +52966,12 @@ function ManufacturingFormulaTierBlock({ tier }) {
       pcEl("div", { style: { display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 } },
         [["all", "All"], ["A", "Grade A"], ["B", "Grade B"], ["C", "Grade C"], ["make", "Manufacturable only"], ["ref", "\u{1F4D6} Reference only"]].map(([k, label]) => pcEl("button", { key: k, type: "button", "data-grade-filter": k, onClick: () => setGradeFilter(k), style: { padding: "4px 10px", borderRadius: 8, border: `1px solid ${gradeFilter === k ? "#00D9A3" : "var(--border-blue)"}`, background: gradeFilter === k ? "rgba(0,217,163,.12)" : "transparent", color: gradeFilter === k ? "#00D9A3" : "var(--text-muted)", cursor: "pointer", fontSize: 11.5, fontWeight: 600 } }, label))
       ),
+      pcEl(PcProductRangeView, { statusMap: researchValidationStatus }),
       pcEl("details", { style: { marginBottom: 10, border: "1px solid rgba(224,138,46,.4)", borderRadius: 8, padding: "6px 10px" } },
-        pcEl("summary", { style: { cursor: "pointer", fontSize: 12.5, fontWeight: 700, color: "#E08A2E" } }, `\u{1F527} v9.233 library review — ${PC_APPLIED_CORRECTIONS.length} formulas corrected, ${MANUFACTURING_FORMULAS.filter((g) => g.referenceOnly).length} marked Reference only`),
+        pcEl("summary", { style: { cursor: "pointer", fontSize: 12.5, fontWeight: 700, color: "#E08A2E" } }, `\u{1F527} Library review (v9.233 + v9.250 expert review) — ${PC_APPLIED_CORRECTIONS.length} formulas corrected, ${MANUFACTURING_FORMULAS.filter((g) => g.referenceOnly).length} marked Reference only`),
         pcEl("div", { style: { fontSize: 11.5, color: "var(--text-faint)", margin: "4px 0 6px" } }, "Every formula was checked for: percentages totalling 100%, a usable ingredient table, and dangerous combinations or mixing orders. What changed and why:"),
-        PC_APPLIED_CORRECTIONS.map((c) => pcEl("div", { key: c.id, style: { fontSize: 12, margin: "5px 0", lineHeight: 1.5 } },
-          pcEl("strong", null, `${c.title}: `), c.what, pcEl("span", { style: { color: "var(--text-faint)" } }, ` — ${c.why}`)))
+        PC_APPLIED_CORRECTIONS.map((c) => pcEl("div", { key: c.id + (c.ver || ""), "data-correction": c.ver || "v9.233", style: { fontSize: 12, margin: "5px 0", lineHeight: 1.5 } },
+          pcEl("strong", null, `${c.ver && c.ver !== "v9.233" ? `[${c.ver}] ` : ""}${c.title}: `), c.what, pcEl("span", { style: { color: "var(--text-faint)" } }, ` — ${c.why}`)))
       ),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { fontSize: 11, color: "var(--text-faint)", marginBottom: 10 }, children: [
         q ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
@@ -52666,8 +53057,9 @@ function ManufacturingValidationChecklistCard({ researchValidationStatus, setRes
     }
 
     const counts = (0, import_react.useMemo)(() => {
-      const c = { total: researchGroups.length, "needs-testing": 0, "in-progress": 0, approved: 0, rejected: 0 };
+      const c = { total: researchGroups.length, "needs-testing": 0, "in-progress": 0, approved: 0, rejected: 0, expert: 0 };
       researchGroups.forEach((g) => {
+        if (pcFormulaApproval(g, researchValidationStatus).state === "expert") c.expert++;
         const s = getValidationStatus(researchValidationStatus, g.id);
         c[s] = (c[s] || 0) + 1;
       });
@@ -52696,13 +53088,16 @@ function ManufacturingValidationChecklistCard({ researchValidationStatus, setRes
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardCollapseToggle, {})
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "formula-note", style: { marginBottom: 14, color: "var(--text-muted)" }, children: [
-        `Production gate: a research-sourced or in-house formula can only be produced as a TRIAL batch (no customer COA) until it is set to Approved — record each lab trial with its stability and performance results first. Tracks bench-test / field-validation status for all ${researchGroups.length} \u{1F52C} RESEARCH-SOURCED and in-house formulas in the Manufacturing Formula Library — quoted compositions from external patents and peer-reviewed literature, not yet proven in your own production. Set a status here (or directly on a formula card in the library below) as you test each one; notes and dates are saved with it. This tracking is a manual log for your own record — it doesn't verify anything on its own.`
+        `Production gate: a research-sourced or in-house formula can only be produced as a TRIAL batch (no customer COA) until it is set to Approved — or until its expert desk review says Ready (\u{1F393}) — record each lab trial with its stability and performance results first. Tracks bench-test / field-validation status for all ${researchGroups.length} \u{1F52C} RESEARCH-SOURCED and in-house formulas in the Manufacturing Formula Library — quoted compositions from external patents and peer-reviewed literature, not yet proven in your own production. Set a status here (or directly on a formula card in the library below) as you test each one; notes and dates are saved with it. This tracking is a manual log for your own record — it doesn't verify anything on its own.`
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "inv-summary-bar", style: { marginBottom: 14 }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "inv-summary-tile", children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "inv-summary-num", children: counts.total }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "inv-summary-label", children: "Total research-sourced" })
         ] }),
+        pcEl("div", { className: "inv-summary-tile", "data-expert-approved": counts.expert },
+          pcEl("div", { className: "inv-summary-num", style: { color: "#00D9A3" } }, counts.expert),
+          pcEl("div", { className: "inv-summary-label" }, "\u{1F393} Approved on expert review")),
         RESEARCH_VALIDATION_STATUSES.map((s) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "inv-summary-tile", children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "inv-summary-num", style: { color: s.color }, children: counts[s.key] || 0 }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "inv-summary-label", children: s.short })
@@ -52724,7 +53119,8 @@ function ManufacturingValidationChecklistCard({ researchValidationStatus, setRes
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }, children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: g.icon }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { fontSize: 13, fontWeight: 700, color: "var(--text-primary)" }, children: g.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { fontSize: 9.5, fontWeight: 700, color: "#4FC3F7", background: "rgba(79,195,247,.12)", border: "1px solid rgba(79,195,247,.4)", borderRadius: 8, padding: "1px 6px", letterSpacing: .3 }, children: MANUFACTURING_SYSTEM_LABELS[g.system] })
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { fontSize: 9.5, fontWeight: 700, color: "#4FC3F7", background: "rgba(79,195,247,.12)", border: "1px solid rgba(79,195,247,.4)", borderRadius: 8, padding: "1px 6px", letterSpacing: .3 }, children: MANUFACTURING_SYSTEM_LABELS[g.system] }),
+              (() => { const ap = pcFormulaApproval(g, researchValidationStatus); return ap.review ? pcEl("span", { "data-checklist-review": ap.state, style: { fontSize: 10.5, fontWeight: 700, color: ap.producible ? "#00D9A3" : "#FF9F1C" } }, `\u{1F393} ${ap.label}`) : null; })()
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }, children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResearchValidationStatusSelect, { status, onChange: (v) => setStatus(g, v) }),
@@ -54447,7 +54843,63 @@ function SaveToClientHistoryCard({ system, ca, alk, tds, ph, tempC, silica, chlo
         sv.noSub.map((x, i) => pcEl("div", { key: i, "data-stock-missing": x.name, style: { color: "var(--text-secondary)" } }, `• ${x.name}: ${x.note}`))) : null,
       (sv.warnings || []).length ? pcEl("div", { "data-stock-solubility": sv.warnings.length, style: { marginTop: 4, color: "#FF9F1C" } }, sv.warnings.map((m, i) => pcEl("div", { key: i }, `⚠ ${m}`))) : null,
       sv.compat.length ? pcEl("div", { "data-stock-compat": sv.compat.length, style: { marginTop: 4, color: "#FF5C5C", fontWeight: 700 } }, sv.compat.map((m, i) => pcEl("div", { key: i }, `⛔ ${m}`))) : null,
-      sv.changes.length ? pcEl("div", { style: { marginTop: 4, color: "var(--text-faint)" } }, "The my-stock version is a separate formula: it needs its own passing trial (Formula Approval) before you sell it.") : null);
+      sv.changes.length ? pcEl("div", { style: { marginTop: 4, color: "var(--text-faint)" } }, "The my-stock version is a separate formula: it is approved by its own expert review (where there is one) or by a passing trial in Formula Approval.") : null);
+  }
+
+  /* v9.248: formulator's desk review + automatic expert checks */
+  function PcExpertReviewPanel({ group }) {
+    const rv = group.review;
+    const sr = group.stockReview;
+    if (!rv && !sr) return null;
+    const meta = rv ? PC_REVIEW_META[rv.verdict] || PC_REVIEW_META.test : null;
+    const smeta = sr ? PC_REVIEW_META[sr.verdict] || PC_REVIEW_META.test : null;
+    const list = (title, items, color, key) => items && items.length ? pcEl("div", { "data-review-list": key, style: { marginTop: 6 } },
+      pcEl("div", { style: { fontWeight: 700, color, fontSize: 11.5 } }, title),
+      items.map((x, i) => pcEl("div", { key: i, style: { color: "var(--text-secondary)", fontSize: 11.5 } }, `• ${x}`))) : null;
+    return pcEl("div", { "data-expert-review": rv ? rv.verdict : "stock-only", style: { margin: "0 0 10px", padding: "8px 10px", borderRadius: 8, border: `1px solid ${(meta || smeta)[1]}`, background: "rgba(79,195,247,.04)" } },
+      pcEl("div", { style: { display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" } },
+        pcEl("span", { style: { fontWeight: 800, fontSize: 12.5, color: "var(--text-primary)" } }, "\u{1F393} Expert formulation review"),
+        meta && pcEl("span", { "data-review-verdict": rv.verdict, style: { fontSize: 11.5, fontWeight: 800, color: meta[1], border: `1.5px solid ${meta[1]}`, borderRadius: 8, padding: "1px 8px" } }, meta[0]),
+        rv && rv.score ? pcEl("span", { style: { fontSize: 11.5, color: "var(--text-muted)" } }, `${"★".repeat(Math.round(rv.score))}${"☆".repeat(5 - Math.round(rv.score))} ${rv.score}/5`) : null),
+      rv && list("Why it works", rv.strengths, "#00D9A3", "strengths"),
+      rv && list("Risks / what was corrected", rv.risks, "#FF9F1C", "risks"),
+      rv && list("Minimum checks instead of a full lab trial", rv.checks, "#4FC3F7", "checks"),
+      sr && pcEl("div", { "data-stock-review": sr.verdict, style: { marginTop: 6, fontSize: 11.5 } },
+        pcEl("span", { style: { fontWeight: 700, color: smeta[1] } }, `My-stock version: ${smeta[0]}`),
+        pcEl("span", { style: { color: "var(--text-secondary)" } }, ` — ${sr.note}`)),
+      pcEl("div", { style: { marginTop: 6, fontSize: 10.5, color: "var(--text-faint)" } }, rv && rv.verdict === "test" ? "This one still needs a recorded trial (Formula Approval) before you sell it." : "A desk review checks the chemistry, ratios, solubility and compatibility. It can't see your supplier's actual raw-material strength or impurities, so the first-batch checks stay."));
+  }
+  function PcExpertChecksView({ table, stock }) {
+    const checks = pcExpertChecks(table, { skipCompat: true, skipSolubility: !!stock });
+    if (!table || table.length < 2) return null;
+    return pcEl("div", { "data-expert-checks": checks.length, style: { fontSize: 11.5, margin: "0 0 6px" } },
+      checks.length === 0 ? pcEl("span", { style: { color: "#00D9A3", fontWeight: 700 } }, "\u{1F393} Expert checks: solubility, separation and azole stability look fine")
+        : checks.map((c, i) => pcEl("div", { key: i, "data-expert-check": c.level, style: { color: c.level === "risk" ? "#FF9F1C" : "#4FC3F7", fontWeight: c.level === "risk" ? 700 : 500 } }, `${c.level === "risk" ? "⚠" : "\u{1F441}"} Expert check: ${c.msg}`)));
+  }
+
+  /* v9.250: the product range at a glance — every job, its formula and its expert verdict */
+  function PcProductRangeView({ statusMap }) {
+    const find = (id) => MANUFACTURING_FORMULAS.find((g) => g.id === id);
+    const all = Array.from(new Set(PC_PRODUCT_RANGE.flatMap((s) => s.items.flatMap((it) => it[1]))));
+    const ready = all.filter((id) => pcFormulaApproval(find(id), statusMap || {}).producible).length;
+    const open = (g) => window.dispatchEvent(new CustomEvent("pcgs:set-library-search", { detail: { query: g.name } }));
+    return pcEl("details", { "data-product-range": all.length, style: { marginBottom: 10, border: "1px solid rgba(0,217,163,.45)", borderRadius: 8, padding: "6px 10px" } },
+      pcEl("summary", { style: { cursor: "pointer", fontSize: 12.5, fontWeight: 700, color: "#00D9A3" } }, `\u{1F4E6} Power Chemicals product range — ${all.length} products for every job, ${ready} ready to produce`),
+      pcEl("div", { style: { fontSize: 11.5, color: "var(--text-faint)", margin: "4px 0 6px" } }, "Each job in your fields and the formula that does it, with its expert-review verdict. Tap a product to open it in the library."),
+      PC_PRODUCT_RANGE.map((sec) => pcEl("div", { key: sec.system, "data-range-system": sec.system, style: { marginTop: 8 } },
+        pcEl("div", { style: { fontWeight: 800, fontSize: 12.5, color: "var(--text-primary)", marginBottom: 2 } }, sec.title),
+        sec.items.map(([fn, ids], i) => pcEl("div", { key: i, style: { display: "flex", flexWrap: "wrap", gap: 6, alignItems: "baseline", fontSize: 12, padding: "2px 0", borderBottom: "1px dashed var(--border-blue)" } },
+          pcEl("span", { style: { color: "var(--text-muted)", minWidth: 180, flex: "1 1 180px" } }, fn),
+          pcEl("span", { style: { flex: "2 1 220px", display: "flex", flexDirection: "column", gap: 2 } }, ids.map((id) => {
+            const g = find(id);
+            if (!g) return null;
+            const ap = pcFormulaApproval(g, statusMap || {});
+            const meta = g.review ? PC_REVIEW_META[g.review.verdict] : null;
+            const color = ap.producible ? "#00D9A3" : "#FF9F1C";
+            return pcEl("span", { key: id, "data-range-item": id, "data-range-state": ap.state },
+              pcEl("button", { type: "button", onClick: () => open(g), style: { background: "none", border: "none", padding: 0, color: "#4FC3F7", cursor: "pointer", textAlign: "left", fontSize: 12 } }, g.name),
+              pcEl("span", { style: { marginLeft: 6, fontSize: 10.5, fontWeight: 700, color } }, meta && ap.state !== "approved" && ap.state !== "rejected" && ap.state !== "in-progress" ? meta[0] : ap.state === "approved" && !g.review ? "Handbook (field-tested)" : ap.label));
+          })))))));
   }
 
 function GradeSelector({ accessUser } = {}) {
@@ -56921,13 +57373,13 @@ function GradeSelector({ accessUser } = {}) {
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", { style: { color: "var(--text-faint)" }, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
                   "Version & Data Log",
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { fontSize: 11.5, fontWeight: 400, color: "var(--text-faint)", marginLeft: 8 }, children: "v9.247 — tap to see full history" })
+                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { fontSize: 11.5, fontWeight: 400, color: "var(--text-faint)", marginLeft: 8 }, children: "v9.251 — tap to see full history" })
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardCollapseToggle, {})
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "formula-note", style: { marginBottom: 12 }, children: "Every reference range in this tool is sourced from a real, citable document — a patent, a commercial technical bulletin, a peer-reviewed paper, or a documented field case study. This log shows the last several updates in plain language so it's quick to skim; the full technical history (every version since the tool started) is kept safe separately if it's ever needed." }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { marginBottom: 20, padding: 16, background: "var(--bg-inset-alt)", border: "1px solid #1B3A4D", borderRadius: 6 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { fontSize: 14, fontWeight: 700, color: "#00D9A3", marginBottom: 10 }, children: "Project Summary — v9.247" }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { fontSize: 14, fontWeight: 700, color: "#00D9A3", marginBottom: 10 }, children: "Project Summary — v9.251" }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { fontSize: 12.5, color: "var(--text-secondary)", lineHeight: 1.7, marginBottom: 10 }, children: "This tool covers the full working cycle of a water treatment programme: land on a clean Dashboard home screen (8 system/tool cards, each flagging only what genuinely needs attention where that applies), get an actionable material suggestion — automatically next to the relevant dosing card, or on demand from a system+function picker — backed by the same sourced reference data (Raw Materials & Formulation Library, now 20 categories / 74 materials, with a card/compare view and complete illustrative formulations), define the treatment programme (Treatment Program Builder, with water-analysis-driven smart recommendations), formulate the product (Products & Dosing, Manufacturing Formula Library now 274 research- and handbook-sourced formula groups across Chiller, Cooling Tower, Boiler, RO, General/Cross-System Cleaners, and a research-sourced Cleaning Solutions reference category), run the biocide programme (Biocide & Weekly Schedule), track and stay on top of recurring treatment tasks (Treatment Schedule & Tracking), clean and maintain the equipment (Cleaning Solutions), diagnose and respond when something goes wrong (Troubleshooting Guide), demineralize and regenerate resin (RO/DI & Resin), track a client site's water analysis over time with trend-aware advisory flags (Client / Site History & Trends), and manage the business side — with your own company branding on every generated document — (quoting, job history, raw material inventory with predictive days-until-empty estimates, supplier/reorder purchase orders, batch/QC production records with cost & margin tracking, formula revision history, TDS/SDS/COA document generation — Manufacturing Calculators), and turn that same product data into marketing material (Marketing Ideas: a templated ad copy/slogan generator, an ideas board, and a poster/flyer maker). Every tab is now reachable regardless of which system (Cooling Tower, Closed Chiller Loop, Boiler, Reverse Osmosis) is selected. 68 calculator/reference cards across 16 tabs, covering all 4 systems plus RO/DI demineralization and ion-exchange resin regeneration." }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { fontSize: 12.5, color: "var(--text-secondary)", lineHeight: 1.7, marginBottom: 10 }, children: "Every field auto-saves locally in this browser (no account or internet needed), every reference figure is sourced and citable, and every calculation has been verified against a hand-calculated expected value using real-browser testing — not assumed correct because the code looks right." }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { fontSize: 12.5, color: "var(--text-secondary)", lineHeight: 1.7 }, children: [
@@ -56936,8 +57388,8 @@ function GradeSelector({ accessUser } = {}) {
                 ] })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "version-log-current", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "version-log-badge", children: "v9.247" }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { color: "var(--text-muted)", fontSize: 12.5 }, children: "Last updated 2026-11-29" })
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "version-log-badge", children: "v9.251" }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { color: "var(--text-muted)", fontSize: 12.5 }, children: "Last updated 2026-11-30" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", { className: "asc-formula-table", style: { marginTop: 12 }, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
@@ -56946,6 +57398,26 @@ function GradeSelector({ accessUser } = {}) {
                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", { children: "What changed" })
                 ] }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tbody", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontWeight: 700 }, children: "v9.251" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { color: "var(--text-faint)", fontSize: 12 }, children: "Nov 30" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontSize: 12.5 }, children: "Injection moulds & heat exchangers: 6 new in-house formulas with expert reviews and my-stock recipes — Mould Cooling-Channel Descaler (colour indicator, chloride-free), Mould Channel Rust Preventive / TCU inhibitor, Mould Surface Cleaner, Mould Rust-Preventive Oil, Plate Heat Exchanger Descaler (chloride-free, 3 grades incl. citric-only for copper-brazed units) and HX Alkaline Pre-Cleaner. New product-range section with the full cleaning sequences. Handbook Heat Exchanger Cleaner corrected: realistic 10–20% dose with acid checks instead of 5–8 kg per ton, HCl grade barred from stainless / titanium plates." })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontWeight: 700 }, children: "v9.250" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { color: "var(--text-faint)", fontSize: 12 }, children: "Nov 30" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontSize: 12.5 }, children: "Complete product range after an expert review of the whole library. New: Power Chemicals product range panel (every job in towers, chillers, boilers, RO, cleaning and oil & grease → its formula and verdict). 8 new in-house formulas: DEHA volatile oxygen scavenger, boiler polyglycol antifoam, TTA 20% copper inhibitor, sodium bromide activator, DBNPA 20% biocide (towers / loops / RO), BAC 10% algaecide, silicone antifoam 10%, inhibited hydrochloric descaler (3 grades + my-stock). Handbook boiler formulas corrected: sulfite and TSP within solubility, the all-in-one pro re-designed (acids neutralised before the sulfite), catalysed metabisulfite liquid instead of cobalt in alkaline sulfite. PC sulfite liquid split into catalysed SMBS (professional) and plain sulfite (moderate). Expert checks now weigh acid / base balance and crystal water, and flag sulfite in acid products and cobalt in alkaline liquids." })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontWeight: 700 }, children: "v9.249" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { color: "var(--text-faint)", fontSize: 12 }, children: "Nov 30" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontSize: 12.5 }, children: "PC Condenser Coil Cleaner (foaming, aluminium-safe): spray-on, caustic-free and fluoride-free cleaner for air-cooled condenser / AC coils that loosens dust, mud and oily dirt so it rinses off with a normal hose — no pressure washer. Standard recipe (metasilicate, tripolyphosphate, EDTA, SLES, nonionic, SXS, butyl glycol) and a my-stock recipe (in-tank TSP from phosphoric + caustic, metasilicate, butyl glycol), dilution 1:3 – 1:8, expert review and aluminium test. SLES is now recognised as its own material (not LABSA)." })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontWeight: 700 }, children: "v9.248" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { color: "var(--text-faint)", fontSize: 12 }, children: "Nov 30" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontSize: 12.5 }, children: "Expert desk review instead of lab evaluation: every in-house formula has a formulator's review (verdict, score, why it works, risks, minimum first-batch checks) plus a verdict for its my-stock version; Ready verdicts approve production straight away in Formula Approval, Needs-a-trial still gates it. Automatic expert checks on every recipe in the library (cold-weather solubility, glycol ether / surfactant separating from salty caustic, nonionic clouding in caustic, TTA crystallising in acid products). Corrections from the review: tower inhibitor neutralised to pH 9–10, nitrite heavy 30%, catalysed sulfite heavy as powder and liquid 14.5%, SXS hydrotrope in solvent / Al-safe / floor degreasers and boil-out, galvanised inhibitor pH 9–9.5, inhibited glycol salts kept dissolved; the hand-tuned stock recipe now wins when the automatic swap would cloud or separate." })
+                  ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
                     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontWeight: 700 }, children: "v9.247" }),
                     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { color: "var(--text-faint)", fontSize: 12 }, children: "Nov 29" }),
@@ -56975,26 +57447,6 @@ function GradeSelector({ accessUser } = {}) {
                     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontWeight: 700 }, children: "v9.242" }),
                     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { color: "var(--text-faint)", fontSize: 12 }, children: "Nov 24" }),
                     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontSize: 12.5 }, children: "Field lab tests and water indices. A lab calculator (in every service visit and in the new Field Lab Tests card) for total and calcium hardness (EDTA), P & M alkalinity with hydroxide / carbonate / bicarbonate, chloride (Mohr), sulfite (iodide-iodate), nitrite (ceric), free chlorine (DPD-FAS), kit readings for phosphate, molybdate, iron and silica, and TDS from conductivity — each with its reagents, steps and a printable method sheet; results go straight into the visit. Every visit now shows and saves LSI, RSI, PSI and Larson-Skold for the system water (also on the visit report), and records P-alkalinity and sulfate. Cooling-tower sites get a planner: the highest safe cycles for the make-up water and chosen program (LSI, silica, chloride, TDS limits), the water balance (evaporation, drift, bleed, make-up) now vs at the target cycles, the water saved, and each product's kg and packs needed per month." })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontWeight: 700 }, children: "v9.241" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { color: "var(--text-faint)", fontSize: 12 }, children: "Nov 24" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontSize: 12.5 }, children: "Users & Access and Business KPIs. Optional PIN sign-in (Settings & Data → Users & Access; off by default) with three roles: Owner (everything), Technician (water analysis, doses, cleaning, RO/DI, customer sites & service visits, documents, troubleshooting, training) and Dose calculator (water analysis, doses and troubleshooting only). Staff never see prices, costs, the Formula Library, production, sales, marketing or settings; PINs are stored only as salted hashes, the app can lock itself after a set time, and a one-time recovery code switches sign-in off if the owner PIN is forgotten. New Business KPIs card on the owner's Dashboard: sales vs the period before, gross margin from real batch costs, cash collected, receivables, overdue and days of sales outstanding, on-time delivery, kg delivered and produced, QC first-pass rate, open out-of-spec, service visits and overdue sites, raw materials to reorder, a 6-month sales chart, and top customers and products." })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontWeight: 700 }, children: "v9.240" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { color: "var(--text-faint)", fontSize: 12 }, children: "Nov 24" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontSize: 12.5 }, children: "Sales & Invoices (the Financial Offer tile): sales orders with customer codes, packs × kg, prices from My Product Library, discount and optional VAT; delivery notes taken from production lots only (oldest lot first, never trial or failed-QC batches, never more than a lot has left), with partial deliveries; internal invoices from delivered quantities listing the lots; payments, part-payments and a receivables table aged 0–30 / 31–60 / 61–90 / 90+ days with printable customer statements. Order confirmations, delivery notes, invoices and statements print or share with your letterhead. Lot traceability now reaches the customer (product lot → who received it), deliveries to a site pre-fill the stock on the next service visit, and the alerts bell flags overdue invoices and deliveries not invoiced yet. Internal invoices only — not the ETA e-invoice." })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontWeight: 700 }, children: "v9.239" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { color: "var(--text-faint)", fontSize: 12 }, children: "Nov 24" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontSize: 12.5 }, children: "Customers & Service (new dashboard tile): every customer site is linked to its Master Data customer code and has a profile — contact, visit interval, products supplied and its own control limits (pre-filled with typical limits per system). Each service visit records make-up and system water readings checked live against the site's limits, cycles of concentration, a site checklist, corrosion coupon, chemical stock at site, actions and recommendations, gets a visit number (SV-YYYY-NNNN) and prints / shares a branded visit report. Visit readings also feed the Client / Site History trends. The app works out how fast each site uses each product and when it will run out, and alerts for overdue visits and products about to run out at a customer." })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontWeight: 700 }, children: "v9.238" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { color: "var(--text-faint)", fontSize: 12 }, children: "Nov 24" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { style: { fontSize: 12.5 }, children: "Production gate, raw-material lots and Quality Control. In-house and research formulas must have a passing trial record (stability at 5 °C / room / 45 °C + performance test) and be set to Approved before they can be produced for sale — until then batches are logged as TRIAL batches and can't get a customer COA. New Raw Material Lots card: receive each delivery with the supplier's lot number, quarantine → release after the incoming check (only released lots go into stock), expiry alerts, lot balances reduced by every batch (earliest expiry used first), and two-way traceability (product lot → raw-material lots → supplier, and lot → batches). New Quality Control card: retained samples with keep-until dates, instrument calibration schedule, out-of-spec / corrective-action records, and control charts with spec limits, ±2SD and Cpk." })
                   ] }),
                 ] })
               ] }),
@@ -57448,6 +57900,10 @@ function GradeSelector({ accessUser } = {}) {
     const entry = (statusMap && statusMap[group.id]) || null;
     if (group.provenance === "research" || group.provenance === "inhouse") {
       const s = (entry && entry.status) || "needs-testing";
+      // v9.248: a formulator's desk review can approve production without a separate lab trial
+      const rv = group.review;
+      if (s === "needs-testing" && rv && (rv.verdict === "ready" || rv.verdict === "checks")) return { state: "expert", producible: true, label: rv.verdict === "ready" ? "Approved on expert review" : "Approved on expert review — do the first-batch checks", review: rv };
+      if (s === "needs-testing" && rv && rv.verdict === "test") return { state: s, producible: false, label: "Expert review: needs a trial first — trial batches only", review: rv };
       const label = { approved: "Approved for production", "in-progress": "Under testing — trial batches only", rejected: "Rejected — do not produce", "needs-testing": "Not tested yet — trial batches only" }[s] || s;
       return { state: s, producible: s === "approved", label };
     }
@@ -57461,7 +57917,7 @@ function GradeSelector({ accessUser } = {}) {
     const m = String(id).match(/^(.*)::stock$/);
     if (m) {
       const base = MANUFACTURING_FORMULAS.find((g) => g.id === m[1]);
-      return base ? Object.assign({}, base, { id, name: `${base.name} — my-stock version`, provenance: "inhouse", referenceOnly: base.referenceOnly, stockOf: base.id }) : null;
+      return base ? Object.assign({}, base, { id, name: `${base.name} — my-stock version`, provenance: "inhouse", referenceOnly: base.referenceOnly, stockOf: base.id, review: base.stockReview ? Object.assign({ strengths: [], risks: [base.stockReview.note], checks: [] }, base.stockReview) : null }) : null;
     }
     return MANUFACTURING_FORMULAS.find((g) => g.id === id) || null;
   }
@@ -58479,7 +58935,8 @@ function GradeSelector({ accessUser } = {}) {
     { id: "peracetic", name: "Peracetic acid", re: /peracetic|peroxyacetic/i, conc: 15, tags: ["oxidizer", "acid"], subs: [{ to: "h2o2", f: 2, perf: "lower", note: "peroxide alone is a much weaker biocide" }] },
     { id: "quat", name: "Quaternary ammonium (BAC / DDAC)", re: /\bquat\b|benzalkonium|\bbac\b|\bddac\b|dimethyl ammonium chloride|quaternary/i, conc: 50, tags: ["cationic"], subs: [], noSubNote: "no stock replacement — buy BAC 50% or DDAC" },
     { id: "thps", name: "THPS", re: /\bthps\b/i, conc: 75, tags: [], subs: [{ to: "glut", f: 1.2, perf: "different", note: "" }] },
-    { id: "labsa", name: "LABSA", re: /\blabsa\b|alkylbenzene sulfonic|dodecylbenzene|dodecyl sul(?:f|ph)ate|\bsds\b|anionic surfactant|\bsles\b|lauryl (ether )?sul(?:f|ph)ate/i, conc: 96, tags: ["anionic", "acid"], subs: [{ to: "nonionic", f: 1, perf: "same", note: "nonionic gives less foam and better oil removal (drop the caustic that only neutralised the LABSA if you like)" }] },
+    { id: "sles", name: "SLES (sodium laureth sulfate)", re: /\bsles\b|laureth sul(?:f|ph)ate|lauryl ether sul(?:f|ph)ate/i, conc: 70, tags: ["anionic"], subs: [{ to: "nonionic", f: 0.7, perf: "lower", note: "much less foam — the cleaner runs off vertical surfaces faster; spray again to keep it wet" }] },
+    { id: "labsa", name: "LABSA", re: /\blabsa\b|alkylbenzene sulfonic|dodecylbenzene|dodecyl sul(?:f|ph)ate|\bsds\b|anionic surfactant|lauryl sul(?:f|ph)ate/i, conc: 96, tags: ["anionic", "acid"], subs: [{ to: "nonionic", f: 1, perf: "same", note: "nonionic gives less foam and better oil removal (drop the caustic that only neutralised the LABSA if you like)" }] },
     // ---- phosphonates
     { id: "pbtc", name: "PBTC", re: /\bpbtca?\b|phosphonobutane|phosphonocarboxylic/i, conc: 50, tags: ["acid"], subs: [{ to: "hedp", f: 1, perf: "lower", note: "HEDP tolerates less calcium and free chlorine — keep free chlorine below 0.5 ppm and watch for calcium phosphonate at high hardness" }, { to: "atmp", f: 1, perf: "lower", note: "ATMP breaks down with chlorine — feed the biocide away from the inhibitor" }] },
     { id: "hedp", name: "HEDP", re: /\bhedpa?\b|hydroxyethylidene/i, conc: 60, tags: ["acid"], subs: [{ to: "pbtc", f: 1, perf: "same", note: "PBTC is at least as good and better at high hardness / chlorine" }, { to: "atmp", f: 1, perf: "same", note: "ATMP similar for carbonate scale, less chlorine-stable" }] },
@@ -58527,7 +58984,7 @@ function GradeSelector({ accessUser } = {}) {
     { id: "gluconate", name: "Sodium gluconate", re: /gluconate|gluconic|glucoheptonate/i, conc: 100, tags: ["chelant"], subs: [{ to: "edta", f: 0.7, perf: "same", note: "EDTA chelates over a wider pH range" }, { to: "citric", f: 1, perf: "lower", note: "" }] },
     // ---- O2 scavengers & amines
     { id: "smbs", name: "Sodium metabisulfite", re: /metabisul(?:f|ph)ite|bisul(?:f|ph)ite|\bsbs\b|\bsmbs\b/i, conc: 97, tags: ["reducer", "acid"], subs: [{ to: "sulfite", f: 1.33, perf: "same", note: "sodium sulfite: same scavenging, alkaline instead of acidic" }] },
-    { id: "sulfite", name: "Sodium sulfite", re: /sul(?:f|ph)ite|\bna2so3\b|\bk2so3\b/i, conc: 97, tags: ["reducer"], subs: [{ multi: [{ to: "smbs", f: 0.754 }, { to: "naoh", f: 0.317 }], perf: "same", note: "metabisulfite neutralised with caustic makes sodium sulfite" }] },
+    { id: "sulfite", name: "Sodium sulfite", re: /sul(?:f|ph)ite|\bna2so3\b|\bk2so3\b/i, conc: 97, solPer100Water: 18, tags: ["reducer"], subs: [{ multi: [{ to: "smbs", f: 0.754 }, { to: "naoh", f: 0.317 }], perf: "same", note: "metabisulfite neutralised with caustic makes sodium sulfite" }] },
     { id: "deha", name: "DEHA", re: /\bdeha\b|diethylhydroxylamine/i, conc: 85, tags: ["reducer", "amine"], subs: [{ to: "carbohydrazide", f: 1, perf: "different", note: "carbohydrazide reacts slower at low temperature" }] },
     { id: "carbohydrazide", name: "Carbohydrazide", re: /carbohydrazide/i, conc: 100, tags: ["reducer"], subs: [{ to: "deha", f: 1, perf: "different", note: "DEHA is also volatile — protects the condensate" }, { to: "sulfite", f: 5.6, perf: "different", note: "sulfite adds dissolved solids — low / medium pressure boilers only" }] },
     { id: "morpholine", name: "Morpholine", re: /morpholine/i, conc: 100, tags: ["amine"], subs: [{ to: "cyclohexylamine", f: 1.14, perf: "different", note: "cyclohexylamine travels further in long steam lines" }, { to: "deae", f: 1.34, perf: "different", note: "" }] },
@@ -58537,6 +58994,7 @@ function GradeSelector({ accessUser } = {}) {
     { id: "nonionic", name: "Nonionic surfactant (alcohol / nonylphenol ethoxylate)", re: /nonionic|ethoxylate|pluronic|block copolymer|\bnp-?9\b|\bop-?10\b|triton|tergitol|alcohol ethoxyl|\bapg\b|alkyl polyglucoside|surfactant/i, conc: 100, tags: ["nonionic"], subs: [{ to: "labsa", f: 1, perf: "different", note: "LABSA (anionic) foams more — neutralise it with caustic and never mix with quats" }] },
     { id: "butylglycol", name: "Butyl glycol", re: /butyl\s?glycol|\begbe\b|butoxyethanol|butyl cellosolve|butyl di\s?glycol|\bbdg\b/i, conc: 100, tags: ["solvent"], subs: [{ to: "ipa", f: 1, perf: "lower", note: "IPA evaporates fast and is flammable" }, { to: "mpg", f: 1.5, perf: "lower", note: "propylene glycol is a weak degreasing solvent" }] },
     { id: "ipa", name: "Isopropanol (IPA)", re: /\bipa\b|isopropanol|isopropyl alcohol/i, conc: 100, tags: ["solvent", "flammable"], subs: [{ to: "butylglycol", f: 1, perf: "same", note: "" }] },
+    { id: "peg", name: "Polyethylene glycol (PEG-200 / 400)", re: /polyethylene glycol|\bpeg\b|\bpeg-?\d/i, conc: 100, tags: [], subs: [{ to: "mpg", f: 1, perf: "same", note: "propylene glycol also carries DBNPA well (slightly faster hydrolysis)" }] },
     { id: "meg", name: "Ethylene glycol (MEG)", re: /ethylene glycol|\bmeg\b/i, conc: 100, tags: [], subs: [{ to: "mpg", f: 1.15, perf: "same", note: "propylene glycol: less toxic, ~15% more for the same freeze point, more viscous" }] },
     { id: "mpg", name: "Propylene glycol (MPG)", re: /propylene glycol|\bmpg\b/i, conc: 100, tags: [], subs: [{ to: "meg", f: 0.87, perf: "same", note: "MEG is toxic — not for food plants" }] },
     { id: "glycerin", name: "Glycerine", re: /glycerin/i, conc: 99, tags: [], subs: [{ to: "mpg", f: 1, perf: "same", note: "" }] },
@@ -58569,8 +59027,12 @@ function GradeSelector({ accessUser } = {}) {
     { id: "dye", name: "Dye / indicator", re: /\bdye\b|fd&c|indicator|phenolphthalein/i, conc: 100, tags: [], subs: [], optional: true, noSubNote: "optional — leave it out or use any water-soluble dye" },
     { id: "mgcl2", name: "Magnesium salt (stabiliser)", re: /mgcl2|magnesium (chloride|nitrate)/i, conc: 100, tags: [], subs: [], noSubNote: "isothiazolinone stabiliser — comes with the commercial biocide" },
     { id: "urea", name: "Urea", re: /\burea\b/i, conc: 100, tags: [], subs: [] },
+    { id: "nabr", name: "Sodium bromide", re: /sodium bromide|\bnabr\b/i, conc: 100, tags: ["bromide"], subs: [], noSubNote: "buy sodium bromide (powder, or a ready 40% solution)" },
     { id: "nacl", name: "Salt (sodium chloride)", re: /sodium chloride|\bnacl\b|common salt|vacuum salt|tablet salt|^salt\b|brine/i, conc: 100, solPer100Water: 33, tags: ["chloride"], subs: [], noSubNote: "buy clean (vacuum / tablet) salt" },
+    { id: "baseoil", name: "Mineral base oil (spindle / SN150 / white oil)", re: /base oil|mineral oil|spindle oil|white oil|paraffin(ic)? oil|\bsn ?\d{2,3}\b/i, conc: 100, tags: [], subs: [], noSubNote: "buy a light mineral base oil (spindle / SN150; white oil for food-packaging moulds)" },
+    { id: "lanolin", name: "Rust-preventive additive (lanolin / calcium sulfonate)", re: /lanolin|wool (grease|wax)|calcium sul(?:f|ph)onate|rust[- ]preventive additive/i, conc: 100, tags: [], subs: [], noSubNote: "buy lanolin or a calcium-sulfonate rust-preventive additive" },
     { id: "aliphatic", name: "Aliphatic solvent (kerosene / white spirit / D40)", re: /kerosene|white spirit|mineral spirit|aliphatic (hydrocarbon )?solvent|dearomati[sz]ed|\bd40\b|\bnaphtha\b/i, conc: 100, tags: ["solvent", "flammable"], subs: [{ to: "butylglycol", f: 1, perf: "different", note: "glycol ether instead of a hydrocarbon solvent: water-rinsable and less flammable, but weaker on heavy tar / wax" }] },
+    { id: "sxs", name: "Hydrotrope (sodium xylene / cumene sulfonate)", re: /xylene ?sul(?:f|ph)onate|cumene ?sul(?:f|ph)onate|\bsxs\b|\bscs\b|hydrotrope/i, conc: 40, tags: ["hydrotrope"], subs: [], noSubNote: "buy sodium xylene sulfonate 40% — or lower the glycol ether / surfactant so the blend doesn't separate" },
     { id: "cobalt", name: "Cobalt sulfate (catalyst)", re: /cobalt/i, conc: 100, tags: [], subs: [], optional: true, noSubNote: "optional catalyst — leave it out (oxygen removal is slower in cold feedwater)" }
   ];
   // Dangerous or unworkable combinations — checked on every formula, and again after substituting.
@@ -58692,7 +59154,10 @@ function GradeSelector({ accessUser } = {}) {
       // use the hand-tuned recipe when the automatic one needs buying or changes the chemistry
       const auto = pcStockVersion({ ingredients: tier.ingredients }, stock);
       const inner = pcStockVersion({ ingredients: tier.stockIngredients }, stock);
-      if (auto && (auto.availability.allInStock || (auto.makeable && auto.perf !== "different") || (inner && !inner.makeable && auto.noSub.length <= inner.noSub.length))) return auto;
+      // v9.248: …unless the expert checks find a stability risk in the automatic version that the hand-tuned one avoids
+      const risks = (v) => (v && typeof pcExpertChecks === "function" ? pcExpertChecks(v.table, { skipCompat: true }).length : 0);
+      const autoWorse = auto && inner && inner.makeable && risks(auto) > risks(inner);
+      if (auto && !autoWorse && (auto.availability.allInStock || (auto.makeable && auto.perf !== "different") || (inner && !inner.makeable && auto.noSub.length <= inner.noSub.length))) return auto;
       if (!inner) return null;
       const designed = (tier.stockChanges || []).map((c) => Object.assign({ designed: true }, c));
       const perfRank = { same: 0, lower: 1, different: 2 };
@@ -58788,6 +59253,81 @@ function GradeSelector({ accessUser } = {}) {
     const worst = changes.reduce((w, c) => Math.max(w, perfRank[c.perf] || 0), 0);
     return { table, rows, changes, noSub, rebalance, warnings, makeable: noSub.length === 0, perf: ["same", "lower", "different"][worst], compat: pcCompatWarnings(finalChems), compatStandard: pcCompatWarnings(av.lines.map((l) => l.chem)), availability: av };
   }
+
+  /* ==========================================================================
+     EXPERT DESK REVIEW (v9.248)
+     1) Automatic expert checks on every recipe (standard and my-stock): total,
+        cold-weather solubility, glycol-ether / surfactant separating out of salty
+        alkaline water, azoles crystallising in acid products, nonionic clouding in
+        strong caustic, and incompatible pairs.
+     2) A formulator's review of the Power Chemicals range (PC_EXPERT_REVIEWS):
+        verdict, strengths, risks and the minimum checks on the first batch.
+        "ready" / "checks" verdicts approve the formula for production without a
+        separate lab trial; "test" still needs a recorded trial.
+     ========================================================================== */
+  // rows: [{ chem, pct (as written), conc (strength of that raw material %) }]
+  // opts: { skipSolubility, skipCompat } — the my-stock view already lists those
+  function pcExpertChecksRows(rows, isComposition, opts) {
+    opts = opts || {};
+    const out = [];
+    const list = rows.filter((r) => r.chem);
+    const act = (pred) => list.filter((r) => pred(r.chem)).reduce((a, r) => a + (r.pct || 0) * (r.conc || r.chem.conc || 100) / 100, 0);
+    const has = (tag) => list.some((r) => (r.chem.tags || []).includes(tag));
+    if (isComposition) {
+      // hydrated salts: only the anhydrous part counts against solubility, the crystal water adds to the water
+      const anhydrous = (r) => (r.chem.hydrates && r.name && r.chem.hydrates.some(([re]) => re.test(r.name)) && r.conc < 100 ? r.pct * r.conc / 100 : r.pct);
+      const water = list.reduce((a, r) => a + (r.chem.id === "water" ? (r.pct || 0) : (r.pct || 0) - anhydrous(r)), 0);
+      // v9.250: rough acid / base balance (equivalents per 100 g of product) — decides whether salts stay salts
+      const bal = list.reduce((b, r) => {
+        const e = PC_EQ[r.chem.id];
+        if (!e || (e < 0 && /sodium|potassium|\bsalt\b|neutrali[sz]ed/i.test(r.name || ""))) return b;  // already-neutralised salts (sodium polyacrylate, HEDP-Na4)
+        const amt = (r.chem.hydrates && r.name && r.chem.hydrates.some(([re]) => re.test(r.name))) ? anhydrous(r) : (r.pct || 0) * (r.conc || r.chem.conc || 100) / 100;
+        return e > 0 ? Object.assign(b, { base: b.base + amt * e }) : Object.assign(b, { acid: b.acid - amt * e });
+      }, { acid: 0, base: 0 });
+      const acidic = bal.acid > bal.base * 1.05 && bal.acid > 0.005;
+      const alkaline = bal.base > bal.acid * 1.05;
+      if (water >= 20 && !opts.skipSolubility) list.forEach((r) => {
+        const sol = r.chem.solPer100Water;
+        if (acidic && ["tsp", "borax", "na2co3"].includes(r.chem.id)) return;  // turned into acid salts, which are far more soluble
+        const amt = anhydrous(r);
+        if (sol && amt / water * 100 > sol + 0.01) out.push({ level: "risk", msg: `${r.chem.name}: ${Math.round(amt * 10) / 10}% in ${Math.round(water)}% water is more than stays dissolved in cold weather (about ${sol} g per 100 g water) — it can crystallise in winter.` });
+      });
+      // salting-out matters in alkaline / salt products (acids keep glycol ethers in solution)
+      const electrolyte = act((c) => !(c.tags || []).includes("acid") && (c.tags || []).some((t) => ["alkali", "silicate", "phosphate", "chloride"].includes(t)));
+      const solventSurf = act((c) => c.id === "butylglycol" || c.id === "nonionic");
+      const hydrotrope = has("hydrotrope") || has("anionic");
+      if (water >= 20 && electrolyte >= 8 && solventSurf > 6 && !hydrotrope) out.push({ level: "risk", msg: `About ${Math.round(electrolyte)}% alkali / salts with ${Math.round(solventSurf)}% glycol ether + nonionic and no hydrotrope — the blend may split into two layers. Add sodium xylene sulfonate (or LABSA) or lower the glycol ether / surfactant.` });
+      const naoh = act((c) => c.id === "naoh" || c.id === "koh");
+      const nonionic = act((c) => c.id === "nonionic");
+      if (water >= 20 && naoh >= 5 && nonionic >= 2 && !hydrotrope) out.push({ level: "watch", msg: `Nonionic surfactant in ${Math.round(naoh)}% caustic without a hydrotrope often turns cloudy or separates (cloud point drops in strong alkali) — use an alkali-stable grade or add 2–4% sodium xylene sulfonate.` });
+      const azole = act((c) => ["tta", "bta", "mbt"].includes(c.id));
+      const solv = act((c) => ["butylglycol", "ipa", "meg", "mpg", "peg"].includes(c.id));
+      if (azole > 0.5 && acidic && solv < 2 * azole) out.push({ level: "watch", msg: `${Math.round(azole * 100) / 100}% azole (TTA / BTA) in an acidic product: tolyltriazole is only slightly soluble in acid and can crystallise out in cold weather. If your batches have stayed clear, keep your method; otherwise pre-dissolve it in 2–3× its weight of butyl glycol, or keep it at or below ~0.5% active.` });
+      if (acidic && list.some((r) => r.chem.id === "sulfite")) out.push({ level: "risk", msg: "Sodium sulfite in an acidic product (the phosphonate / polymer acids are not neutralised) turns to bisulfite and gives off SO2 — the scavenger is lost in the drum. Neutralise fully to pH 10–11 with caustic before adding the sulfite, or keep the sulfite in its own drum." });
+      if (acidic && act((c) => c.id === "na2co3") >= 1) out.push({ level: "watch", msg: "Soda ash in an acidic product is only neutralised (CO2 foams off while mixing) — it adds no alkalinity; add it slowly and count it as part of the neutralisation." });
+      if (alkaline && water >= 20 && list.some((r) => r.chem.id === "cobalt")) out.push({ level: "watch", msg: "Cobalt catalyst drops out as a pink cobalt hydroxide / sulfite sediment in an alkaline liquid — it only works in a powder or in an acidic bisulfite liquid. Leave it out here, or switch to a catalysed metabisulfite liquid." });
+    }
+    if (!opts.skipCompat) pcCompatWarnings(list.map((r) => r.chem)).forEach((m) => out.push({ level: "risk", msg: m }));
+    return out;
+  }
+  // Checks for an ingredient table (Component | … | % …).
+  function pcExpertChecks(table, opts) {
+    if (!Array.isArray(table) || table.length < 2) return [];
+    const header = table[0].map(String);
+    const nc = pcNameCol(header);
+    const pctCol = header.findIndex((h) => /%/.test(h));
+    const isComposition = pctCol !== -1 && !/mol|of total actives|of terpolymer|solids|dosed|dosage|dosing|in cip solution|use solution|range|as sold|in system/i.test(header[pctCol]);
+    const rows = table.slice(1).filter((r) => r && String(r[nc] || "").trim() && !/^total$/i.test(String(r[0]).trim())).map((r) => {
+      const id = pcIdentifyChem(String(r[nc]));
+      return { name: String(r[nc]), chem: id.chem, conc: id.conc, pct: pctCol !== -1 ? pcParsePctCell(r[pctCol]) : null };
+    });
+    return pcExpertChecksRows(rows, isComposition && rows.every((r) => r.pct !== null || (r.chem && r.chem.carrier)), opts);
+  }
+  // equivalents of base (+) or acid (−) per gram of active, to the pH where the salt is stable (rough)
+  var PC_EQ = { naoh: 1 / 40, koh: 1 / 56, na2co3: 1 / 53, k2co3: 1 / 69, tsp: 1 / 164, metasil: 1 / 61, silicate: 1 / 100, tea: 1 / 149, morpholine: 1 / 87, cyclohexylamine: 1 / 99, deae: 1 / 117, mopa: 1 / 89, borax: 1 / 191,
+    hedp: -2 / 206, pbtc: -3 / 270, atmp: -3 / 299, dtpmp: -5 / 573, papemp: -4 / 600, paa: -1 / 72, aaamps: -1 / 100, hpma: -1 / 58, h3po4: -1 / 98, sulfamic: -1 / 97, hcl: -1 / 36.5, h2so4: -2 / 98,
+    citric: -2 / 192, oxalic: -2 / 90, formic: -1 / 46, acetic: -1 / 60, labsa: -1 / 326, nitric: -1 / 63, lactic: -1 / 90, phosphorous: -1 / 82 };
+  var PC_REVIEW_META = { ready: ["Ready to produce", "#00D9A3"], checks: ["Ready — with first-batch checks", "#4FC3F7"], test: ["Needs a trial first", "#FF9F1C"] };
 
 
   // _bundle_src/index.jsx
